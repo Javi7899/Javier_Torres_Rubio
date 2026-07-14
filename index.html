@@ -895,70 +895,6 @@
             color: rgb(185, 28, 28);
         }
 
-        /* Sección de Integración con APIs - Responsive */
-        .api-section {
-            margin-top: 4rem;
-        }
-
-        .api-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .api-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            padding: 1.5rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            text-align: center;
-            height: 100%;
-        }
-
-        .api-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .api-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary-color);
-        }
-
-        .api-content {
-            min-height: 120px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .api-loader {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 120px;
-        }
-
-        .api-loader .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid rgba(37, 99, 235, 0.2);
-            border-radius: 50%;
-            border-top-color: var(--primary-color);
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
         /* Sección Contacto - iPhone - Responsive */
         .iphone-container {
             display: flex;
@@ -1368,10 +1304,6 @@
                 font-size: 1.5rem;
             }
 
-            .api-cards {
-                grid-template-columns: 1fr;
-            }
-
             .iphone {
                 width: 250px;
                 height: 520px;
@@ -1516,7 +1448,7 @@
                 <div class="avatar-face back">JTR</div>
             </div>
             <h1 data-aos="fade-up" data-aos-delay="200">Javier Torres Rubio</h1>
-            <p data-aos="fade-up" data-aos-delay="300">Analista de Riesgos Cuantitativos &amp; Desarrollador de Modelos Financieros</p>
+            <p data-aos="fade-up" data-aos-delay="300">Actuario &amp; Analista de Riesgos Cuantitativos — Mercados Financieros</p>
             <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
                 <a href="#contact" class="btn">Contactar</a>
             </div>
@@ -1529,22 +1461,22 @@
             <h2 class="section-title" data-aos="fade-up">Sobre Mí</h2>
             <div class="about-container">
                 <div class="about-text" data-aos="fade-up">
-                    <p>Estudiante del máster en Ciencias Actuariales y Financieras de la Universidad Carlos III de Madrid. Apasionado por el sector actuarial, las finanzas cuantitativas y el análisis de riesgos. Con experiencia en Banca Corporativa en BNP Paribas CIB</p>
-                    <p>Mi perfil técnico combina formación estadística/matemática (Máster en Ciencias Actuariales) y económica (Grado en Economía Financiera y Actuarial).</p>                 
+                    <p>Actuario en formación (Máster en Ciencias Actuariales y Financieras, Universidad Carlos III de Madrid), con especial interés en las finanzas cuantitativas, el riesgo de mercado y contraparte, y los mercados financieros. Experiencia en Banca Corporativa en BNP Paribas CIB, monitorizando transacciones de mercado, y actualmente en AXA automatizando procesos de tarificación.</p>
+                    <p>Mi perfil técnico combina formación estadística/matemática (Máster en Ciencias Actuariales) y económica (Grado en Economía Financiera y Actuarial), aplicada tanto al sector asegurador como a la modelización de mercados financieros mediante Python, R y machine learning.</p>                 
                     <div class="about-highlights">
                         <div class="highlight-item" data-aos="fade-up" data-aos-delay="200">
                             <div class="highlight-icon">
                                 <i class="fas fa-chart-line"></i>
                             </div>
-                            <h4>Especialización en Risk Modeling</h4>
-                            <p>Desarrollo de modelos cuantitativos avanzados</p>
+                            <h4>Riesgo Cuantitativo y Mercados Financieros</h4>
+                            <p>Modelización de riesgo, VaR/TVaR y simulación de mercado</p>
                         </div>
                         <div class="highlight-item" data-aos="fade-up" data-aos-delay="300">
                             <div class="highlight-icon">
                                 <i class="fas fa-code"></i>
                             </div>
                             <h4>Automatización de Procesos</h4>
-                            <p>Optimización con R, VBA y Python</p>
+                            <p>Optimización con Python, R y VBA</p>
                         </div>
                         <div class="highlight-item" data-aos="fade-up" data-aos-delay="400">
                             <div class="highlight-icon">
@@ -1566,16 +1498,16 @@
             <div class="timeline">
                 <div class="timeline-item" data-aos="fade-left">
                     <div class="timeline-content">
-                        <span class="timeline-date"> Apr 2026 - Actualidad </span>
-                        <h3 class="timeline-title">Actuarial Digital Business & Motor Pricing - Axa</h3>
-                        <p class="timeline-desc">Process automation using Python, and support to the direct actuarial team.</p>
+                        <span class="timeline-date"> Abr 2026 - Actualidad </span>
+                        <h3 class="timeline-title">Actuarial Digital Business & Motor Pricing - AXA</h3>
+                        <p class="timeline-desc">Automatización de procesos de tarificación con Python, desarrollo de código vía API para conectar Akur8 y Databricks, y construcción de variables para los modelos de regresión de tarificación de motos y coches.</p>
                     </div>
                 </div>
                 <div class="timeline-item" data-aos="fade-right">
                     <div class="timeline-content">
                         <span class="timeline-date">2024 - 2026 </span>
                         <h3 class="timeline-title">Máster en Ciencias Actuariales y Financieras</h3>
-                        <p class="timeline-desc">Universidad Carlos III de Madrid. Formación avanzada en valoración de derivados, técnicas estadísticas y procesos estocásticos.</p>
+                        <p class="timeline-desc">Universidad Carlos III de Madrid. Formación avanzada en valoración de derivados, técnicas estadísticas y procesos estocásticos. TFM sobre generación de escenarios sintéticos (TimeGAN) y aprendizaje por refuerzo aplicado al IBEX 35.</p>
                     </div>
                 </div>
                 <div class="timeline-item" data-aos="fade-left">
@@ -1629,11 +1561,11 @@
                     <div class="project-icon">
                         <i class="fas fa-robot"></i>
                     </div>
-                    <h3 class="project-title">Trabajo fin de Máster</h3>
-                    <p class="project-desc">TimeGAN y PPO para la Gestión Activa de Carteras: Generación de Escenarios Sintéticos como Entorno de Simulación en el IBEX 35</p>
+                    <h3 class="project-title">Trabajo Fin de Máster</h3>
+                    <p class="project-desc">"Synthetic Scenario Generation as a Simulation Environment for the IBEX 35": aplicación de TimeGAN y PPO (aprendizaje por refuerzo) a la simulación de mercado y gestión activa de carteras.</p>
                     <div class="project-tech">
-                        <span class="tech-tag">R</span>
-                        <span class="tech-tag">TimeGan</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">TimeGAN</span>
                         <span class="tech-tag">Reinforcement Learning</span>
                     </div>
                 </div>
@@ -1803,35 +1735,6 @@
                         </div>
                         <div class="iphone-footer">
                             Desliza para más opciones de contacto
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Actividad Reciente (movida después de Contacto) -->
-    <section id="recent-activity">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Actividad Reciente</h2>
-            <div class="api-cards">
-                <div class="api-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="api-icon">
-                        <i class="fab fa-github"></i>
-                    </div>
-                    <div class="api-content" id="github-content">
-                        <div class="api-loader">
-                            <div class="spinner"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="api-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="api-icon">
-                        <i class="fab fa-linkedin"></i>
-                    </div>
-                    <div class="api-content" id="linkedin-content">
-                        <div class="api-loader">
-                            <div class="spinner"></div>
                         </div>
                     </div>
                 </div>
@@ -2146,6 +2049,7 @@
 
         function showStockData() {
             const stockCard = document.getElementById('stock-card');
+            if (!stockCard) return;
             const stock = stocksData[currentStockIndex];
             
             const changeClass = stock.change >= 0 ? 'change-positive' : 'change-negative';
@@ -2176,58 +2080,6 @@
                 setTimeout(showStockData, 500);
             }, 4500);
         }
-
-        // Integración con APIs
-        // GitHub API
-        fetch('https://api.github.com/users/Javi7899/repos?sort=updated&per_page=3')
-            .then(response => response.json())
-            .then(data => {
-                const githubContent = document.getElementById('github-content');
-                githubContent.innerHTML = '';
-                
-                if (data.length > 0) {
-                    data.forEach(repo => {
-                        const repoElement = document.createElement('div');
-                        repoElement.style.marginBottom = '10px';
-                        repoElement.innerHTML = `
-                            <div style="font-weight: 500;">${repo.name}</div>
-                            <div style="font-size: 0.8rem; opacity: 0.8;">${repo.description || 'Sin descripción'}</div>
-                            <div style="font-size: 0.7rem; margin-top: 5px;">
-                                <span><i class="fas fa-star"></i> ${repo.stargazers_count}</span>
-                                <span style="margin-left: 10px;"><i class="fas fa-code-branch"></i> ${repo.forks_count}</span>
-                            </div>
-                        `;
-                        githubContent.appendChild(repoElement);
-                    });
-                    
-                    const linkElement = document.createElement('a');
-                    linkElement.href = 'https://github.com/Javi7899';
-                    linkElement.target = '_blank';
-                    linkElement.style.display = 'block';
-                    linkElement.style.marginTop = '10px';
-                    linkElement.style.fontSize = '0.8rem';
-                    linkElement.style.color = 'var(--primary-color)';
-                    linkElement.innerHTML = 'Ver más en GitHub <i class="fas fa-arrow-right"></i>';
-                    githubContent.appendChild(linkElement);
-                } else {
-                    githubContent.innerHTML = '<div>No se encontraron repositorios</div>';
-                }
-            })
-            .catch(error => {
-                document.getElementById('github-content').innerHTML = '<div>Error al cargar datos de GitHub</div>';
-            });
-
-        // LinkedIn (simulación ya que la API de LinkedIn es más restrictiva)
-        const linkedinContent = document.getElementById('linkedin-content');
-        linkedinContent.innerHTML = `
-            <div style="text-align: center;">
-                <div style="font-weight: 500; margin-bottom: 10px;">Perfil de LinkedIn</div>
-                <div style="font-size: 0.9rem; margin-bottom: 15px;">Conecta conmigo en LinkedIn para ver mis recomendaciones y experiencia</div>
-                <a href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" style="display: inline-block; background: var(--primary-color); color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-size: 0.8rem;">
-                    Ver Perfil
-                </a>
-            </div>
-        `;
 
         // Inicializar componentes cuando el DOM esté listo
         document.addEventListener('DOMContentLoaded', () => {
