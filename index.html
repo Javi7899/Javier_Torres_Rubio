@@ -1,2092 +1,792 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Javier Torres Rubio | Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- AOS CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Three.js -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
-    <style>
-        :root {
-            --primary-color: #1a56db;
-            --secondary-color: #0c4a6e;
-            --accent-color: #7e22ce;
-            --dark-color: #1e293b;
-            --light-color: #f8fafc;
-            --glass-bg: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --glass-shadow: rgba(0, 0, 0, 0.1);
-            --bg-color: #f8fafc;
-            --text-color: #1e293b;
-            --card-bg: rgba(255, 255, 255, 0.9);
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #0f172a;
-            --text-color: #f8fafc;
-            --card-bg: rgba(30, 41, 59, 0.9);
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        body {
-            background: var(--bg-color);
-            color: var(--text-color);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        section {
-            padding: 5rem 2rem;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 0 15px;
-        }
-
-        /* Header y Navegación - Mejoras responsive */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 1.5rem 2rem;
-            transition: all 0.3s ease;
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        header.scrolled {
-            padding: 1rem 2rem;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--text-color);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            z-index: 1002;
-        }
-
-        .logo span {
-            color: var(--primary-color);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            transition: all 0.3s ease;
-        }
-
-        .nav-links li {
-            margin-left: 2.5rem;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: var(--secondary-color);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--secondary-color);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            z-index: 1002;
-        }
-
-        .theme-toggle {
-            background: none;
-            border: none;
-            color: var(--text-color);
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Menú Hamburguesa - Mejorado */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 21px;
-            cursor: pointer;
-            z-index: 1001;
-            background: transparent;
-            border: none;
-        }
-
-        .hamburger span {
-            height: 3px;
-            width: 100%;
-            background-color: var(--text-color);
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: translateY(9px) rotate(45deg);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: translateY(-9px) rotate(-45deg);
-        }
-
-        /* Hero Section - Mejoras responsive */
-        #hero {
-            position: relative;
-            padding-top: 8rem;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .animated-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, #0f172a, #1e293b, #334155);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            opacity: 0.95;
-        }
-
-        .stock-ticker {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .stock-item {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.7);
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            white-space: nowrap;
-            animation: floatStock 20s linear infinite;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        @keyframes floatStock {
-            0% {
-                transform: translateY(100vh);
-            }
-            100% {
-                transform: translateY(-100px);
-            }
-        }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            z-index: 1;
-            padding: 0 15px;
-        }
-
-        /* Avatar 3D con iniciales JTR - Mejoras responsive */
-        .avatar-3d {
-            width: 200px;
-            height: 200px;
-            position: relative;
-            transform-style: preserve-3d;
-            margin-bottom: 2rem;
-            animation: rotate3d 15s infinite linear;
-        }
-
-        @keyframes rotate3d {
-            0% { transform: rotateY(0deg) rotateX(5deg); }
-            100% { transform: rotateY(360deg) rotateX(5deg); }
-        }
-
-        .avatar-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backface-visibility: hidden;
-            font-size: 5rem;
-            font-weight: 700;
-            color: white;
-            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            border: 4px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .avatar-face.front {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-        }
-
-        .avatar-face.back {
-            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
-            transform: rotateY(180deg);
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            color: white;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-            line-height: 1.2;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            max-width: 700px;
-            margin-bottom: 2rem;
-            color: rgba(255, 255, 255, 0.9);
-            line-height: 1.4;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
-            color: white;
-        }
-
-        .btn-outline:hover {
-            background: white;
-            color: var(--primary-color);
-        }
-
-        /* Secciones generales */
-        .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            position: relative;
-            line-height: 1.2;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-
-        /* Sobre Mí mejorado - Responsive */
-        .about-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
-
-        .about-highlights {
-            margin-top: 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .highlight-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-bottom: 1rem;
-            padding: 1.5rem;
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .highlight-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .highlight-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            color: white;
-            font-size: 1.5rem;
-        }
-
-        .highlight-item h4 {
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
-            line-height: 1.3;
-        }
-
-        .highlight-item p {
-            margin-bottom: 0;
-            font-size: 0.95rem;
-            opacity: 0.8;
-            line-height: 1.4;
-        }
-
-        /* Nueva Sección de Proyectos Destacados - Responsive */
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            padding: 1.5rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-icon {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
-            line-height: 1.3;
-        }
-
-        .project-desc {
-            color: var(--text-color);
-            opacity: 0.8;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-            line-height: 1.5;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: auto;
-        }
-
-        .tech-tag {
-            background: rgba(37, 99, 235, 0.2);
-            color: var(--secondary-color);
-            padding: 0.3rem 0.7rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-        }
-
-        /* Timeline - Mejoras responsive */
-        .timeline {
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 6px;
-            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -3px;
-            border-radius: 10px;
-        }
-
-        .timeline-item {
-            padding: 10px 40px;
-            position: relative;
-            width: 50%;
-        }
-
-        .timeline-item:nth-child(even) {
-            left: 50%;
-        }
-
-        .timeline-item:nth-child(odd) {
-            left: 0;
-        }
-
-        .timeline-content {
-            padding: 20px;
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .timeline-date {
-            font-weight: 700;
-            color: var(--secondary-color);
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .timeline-title {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            color: var(--text-color);
-            line-height: 1.3;
-        }
-
-        .timeline-desc {
-            color: var(--text-color);
-            opacity: 0.8;
-            line-height: 1.5;
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--secondary-color);
-            border: 4px solid var(--primary-color);
-            border-radius: 50%;
-            top: 20px;
-            z-index: 1;
-        }
-
-        .timeline-item:nth-child(odd)::after {
-            right: -10px;
-        }
-
-        .timeline-item:nth-child(even)::after {
-            left: -10px;
-        }
-
-        /* Sección de Reconocimientos - Responsive */
-        .awards-container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .award-item {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .award-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .award-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
-            line-height: 1.3;
-        }
-
-        .award-issuer {
-            font-weight: 500;
-            color: var(--secondary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .award-date {
-            font-size: 0.9rem;
-            color: var(--text-color);
-            opacity: 0.7;
-            margin-bottom: 0.5rem;
-        }
-
-        .award-desc {
-            color: var(--text-color);
-            opacity: 0.8;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* Sección de Certificaciones - Responsive */
-        .certs-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .cert-item {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            padding: 1.5rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            height: 100%;
-        }
-
-        .cert-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .cert-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
-            line-height: 1.3;
-        }
-
-        .cert-issuer {
-            font-weight: 500;
-            color: var(--secondary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .cert-date {
-            font-size: 0.9rem;
-            color: var(--text-color);
-            opacity: 0.7;
-            margin-bottom: 0.5rem;
-        }
-
-        .cert-skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .skill-tag {
-            background: rgba(37, 99, 235, 0.2);
-            color: var(--secondary-color);
-            padding: 0.3rem 0.7rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-        }
-
-        /* Simulador de Risk Modeling - Mejorado y colapsable - Responsive */
-        .simulator-container {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin: 2rem auto;
-            max-width: 800px;
-            transition: all 0.3s ease;
-        }
-
-        .simulator-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            margin-bottom: 1rem;
-        }
-
-        .simulator-header h3 {
-            margin: 0;
-            color: var(--text-color);
-            line-height: 1.3;
-        }
-
-        .simulator-toggle {
-            background: none;
-            border: none;
-            color: var(--primary-color);
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .simulator-toggle.rotated {
-            transform: rotate(180deg);
-        }
-
-        .simulator-content {
-            overflow: hidden;
-            transition: max-height 0.5s ease;
-            max-height: 0;
-        }
-
-        .simulator-content.expanded {
-            max-height: 1000px;
-        }
-
-        .simulator-controls {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .control-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .control-group label {
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .control-group input {
-            padding: 0.8rem;
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            background: var(--bg-color);
-            color: var(--text-color);
-        }
-
-        .simulator-results {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .result-card {
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .result-value {
-            font-size: 2rem;
-            font-weight: 700;
-            margin: 0.5rem 0;
-        }
-
-        .result-label {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* Panel de Mercados Financieros - Mejorado con animación - Responsive */
-        .market-panel {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin: 2rem 0;
-        }
-
-        .market-content {
-            min-height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .market-card {
-            background: var(--bg-color);
-            padding: 1.5rem;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-            transition: all 0.5s ease;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .market-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .market-symbol {
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-
-        .market-name {
-            font-size: 0.9rem;
-            opacity: 0.7;
-            margin-bottom: 0.5rem;
-        }
-
-        .market-price {
-            font-size: 2rem;
-            font-weight: 700;
-            margin: 0.5rem 0;
-            transition: color 0.5s ease;
-        }
-
-        .price-up {
-            color: #22c55e;
-        }
-
-        .price-down {
-            color: #ef4444;
-        }
-
-        .market-change {
-            display: inline-block;
-            padding: 0.3rem 0.7rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-        }
-
-        .change-positive {
-            background: rgba(34, 197, 94, 0.2);
-            color: rgb(21, 128, 61);
-        }
-
-        .change-negative {
-            background: rgba(239, 68, 68, 0.2);
-            color: rgb(185, 28, 28);
-        }
-
-        /* Sección Contacto - iPhone - Responsive */
-        .iphone-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            perspective: 1000px;
-        }
-
-        .iphone {
-            width: 320px;
-            height: 660px;
-            background: var(--dark-color);
-            border-radius: 40px;
-            padding: 15px;
-            position: relative;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5),
-                        0 0 0 4px #4b5563,
-                        0 0 0 6px #1f2937,
-                        0 0 0 8px #4b5563;
-            transform-style: preserve-3d;
-            transform: rotateY(0deg);
-            transition: transform 1s ease;
-        }
-
-        .iphone-screen {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 30px;
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dynamic-island {
-            width: 120px;
-            height: 35px;
-            background: #020617;
-            border-radius: 20px;
-            margin: 10px auto;
-            position: relative;
-            z-index: 10;
-        }
-
-        .notifications-container {
-            position: relative;
-            height: 500px;
-            overflow-y: auto;
-            padding: 10px;
-        }
-
-        .notification {
-            width: calc(100% - 20px);
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 14px;
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid var(--glass-border);
-            opacity: 0;
-            transform: translateY(20px);
-            position: absolute;
-        }
-
-        .notification.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .notification.hiding {
-            opacity: 0;
-            transform: translateY(-20px);
-        }
-
-        .notification-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            font-size: 1.2rem;
-            color: white;
-        }
-
-        .linkedin { background: #0A66C2; }
-        .email { background: #EA4335; }
-        .call { background: #34A853; }
-        .whatsapp { background: #25D366; }
-        .job-offer { background: #7e22ce; }
-
-        .notification-content {
-            flex-grow: 1;
-        }
-
-        .notification-app {
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-bottom: 3px;
-        }
-
-        .notification-text {
-            font-size: 0.85rem;
-            color: #cbd5e1;
-            line-height: 1.4;
-        }
-
-        .notification-time {
-            font-size: 0.7rem;
-            color: #94a3b8;
-            margin-top: 3px;
-        }
-
-        .iphone-footer {
-            padding: 15px;
-            text-align: center;
-            color: #94a3b8;
-            font-size: 0.8rem;
-        }
-
-        /* Footer - Responsive */
-        footer {
-            background: var(--dark-color);
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .social-links a {
-            color: var(--light-color);
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: var(--secondary-color);
-            transform: translateY(-3px);
-        }
-
-        /* Firma de desarrollo */
-        .dev-signature {
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-            position: relative;
-        }
-
-        .dev-signature p {
-            font-size: 1.1rem;
-            color: var(--text-color);
-            position: relative;
-            display: inline-block;
-            padding: 0 1rem;
-        }
-
-        .dev-signature p::before,
-        .dev-signature p::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            width: 50px;
-            height: 2px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-        }
-
-        .dev-signature p::before {
-            right: 100%;
-        }
-
-        .dev-signature p::after {
-            left: 100%;
-        }
-
-        /* Mejoras de accesibilidad */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        /* Enfoque para elementos interactivos */
-        button:focus-visible,
-        a:focus-visible,
-        input:focus-visible {
-            outline: 2px solid var(--primary-color);
-            outline-offset: 2px;
-        }
-
-        /* Responsive - Media Queries mejoradas */
-        @media (max-width: 1200px) {
-            .container {
-                padding: 0 30px;
-            }
-        }
-
-        @media (max-width: 1024px) {
-            .hero-content h1 {
-                font-size: 3rem;
-            }
-            
-            .hero-content p {
-                font-size: 1.3rem;
-            }
-
-            .section-title {
-                font-size: 2.2rem;
-            }
-        }
-
-        @media (max-width: 900px) {
-            .timeline::after {
-                left: 31px;
-            }
-
-            .timeline-item {
-                width: 100%;
-                padding-left: 70px;
-                padding-right: 25px;
-            }
-
-            .timeline-item:nth-child(even) {
-                left: 0;
-            }
-
-            .timeline-item:nth-child(odd)::after,
-            .timeline-item:nth-child(even)::after {
-                left: 21px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            section {
-                padding: 4rem 1.5rem;
-            }
-
-            header {
-                padding: 1rem 1.5rem;
-            }
-
-            header.scrolled {
-                padding: 0.8rem 1.5rem;
-            }
-
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-content p {
-                font-size: 1.2rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: var(--card-bg);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                transition: right 0.3s ease;
-                z-index: 1000;
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links li {
-                margin: 1.5rem 0;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .header-controls {
-                gap: 10px;
-            }
-
-            .avatar-3d {
-                width: 150px;
-                height: 150px;
-            }
-            
-            .avatar-face {
-                font-size: 3.5rem;
-            }
-
-            .simulator-controls {
-                grid-template-columns: 1fr;
-            }
-
-            .about-highlights {
-                grid-template-columns: 1fr;
-            }
-
-            .iphone {
-                width: 280px;
-                height: 580px;
-            }
-
-            .notification {
-                padding: 12px;
-            }
-
-            .notification-icon {
-                width: 35px;
-                height: 35px;
-                font-size: 1rem;
-                margin-right: 12px;
-            }
-
-            .notifications-container {
-                height: 420px;
-            }
-
-            .iphone-footer {
-                padding: 10px;
-                font-size: 0.7rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            section {
-                padding: 3rem 1rem;
-                min-height: auto;
-            }
-
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .hero-content p {
-                font-size: 1rem;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
-            }
-            
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-            
-            .avatar-3d {
-                width: 120px;
-                height: 120px;
-            }
-            
-            .avatar-face {
-                font-size: 2.5rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-                margin-bottom: 2rem;
-            }
-
-            .section-title::after {
-                width: 60px;
-                height: 3px;
-                bottom: -8px;
-            }
-
-            .dev-signature p::before,
-            .dev-signature p::after {
-                width: 30px;
-            }
-
-            .simulator-results {
-                grid-template-columns: 1fr;
-            }
-
-            .result-card {
-                padding: 1rem;
-            }
-
-            .result-value {
-                font-size: 1.5rem;
-            }
-
-            .iphone {
-                width: 250px;
-                height: 520px;
-                border-radius: 30px;
-            }
-
-            .iphone-screen {
-                border-radius: 25px;
-            }
-
-            .dynamic-island {
-                width: 100px;
-                height: 30px;
-            }
-
-            .notifications-container {
-                height: 380px;
-            }
-
-            .notification {
-                flex-direction: column;
-                text-align: center;
-                padding: 10px;
-            }
-
-            .notification-icon {
-                margin-right: 0;
-                margin-bottom: 8px;
-            }
-
-            .notification-content {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .hero-content h1 {
-                font-size: 1.8rem;
-            }
-
-            .section-title {
-                font-size: 1.6rem;
-            }
-
-            .projects-container,
-            .certs-container {
-                grid-template-columns: 1fr;
-            }
-
-            .iphone {
-                width: 220px;
-                height: 460px;
-            }
-
-            .notifications-container {
-                height: 330px;
-            }
-
-            .notification-app {
-                font-size: 0.8rem;
-            }
-
-            .notification-text {
-                font-size: 0.75rem;
-            }
-
-            .notification-time {
-                font-size: 0.65rem;
-            }
-        }
-
-        /* Orientación horizontal en móviles */
-        @media (max-height: 600px) and (orientation: landscape) {
-            section {
-                min-height: auto;
-                padding: 3rem 1rem;
-            }
-
-            #hero {
-                padding-top: 6rem;
-                min-height: 100vh;
-            }
-
-            .hero-content {
-                padding: 2rem 0;
-            }
-
-            .avatar-3d {
-                width: 100px;
-                height: 100px;
-                margin-bottom: 1rem;
-            }
-
-            .hero-content h1 {
-                font-size: 2rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .hero-content p {
-                font-size: 1rem;
-                margin-bottom: 1rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javier Torres Rubio | Actuario</title>
+<meta name="description" content="Actuario en AXA. Tarificación no vida, riesgo cuantitativo y machine learning. MSc en Ciencias Actuariales y Financieras, UC3M.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg:#fbfaf8;
+  --surface:#ffffff;
+  --line:#e6e2db;
+  --line-soft:#efece6;
+  --ink:#1a1a18;
+  --ink-2:#55524c;
+  --ink-3:#8a857d;
+  --accent:#1f4d8f;
+  --accent-soft:#eaf0f8;
+  --gold:#8a6d2f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  font-feature-settings:"cv05" 1,"ss01" 1;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1020px;margin:0 auto;padding:0 28px}
+
+/* ───────────── header ───────────── */
+header{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.navbar{display:flex;align-items:center;gap:22px;height:62px}
+.brand{
+  font-family:'Instrument Serif',Georgia,serif;font-size:1.28rem;
+  letter-spacing:-.005em;text-decoration:none;white-space:nowrap;
+  opacity:0;transform:translateY(-3px);transition:opacity .3s ease,transform .3s ease;
+  pointer-events:none;
+}
+.brand.show{opacity:1;transform:none;pointer-events:auto}
+.navlinks{display:flex;gap:26px;margin-left:auto}
+.navlinks a{
+  text-decoration:none;color:var(--ink-3);font-size:.845rem;font-weight:500;
+  letter-spacing:-.005em;position:relative;padding:3px 0;transition:color .2s;
+}
+.navlinks a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.active{color:var(--ink)}
+.navlinks a.active::after{transform:scaleX(1)}
+.tools{display:flex;gap:7px;align-items:center}
+.iconbtn{
+  font-family:inherit;font-size:.76rem;font-weight:600;letter-spacing:.03em;
+  background:none;border:1px solid var(--line);color:var(--ink-3);
+  height:31px;min-width:36px;padding:0 9px;border-radius:999px;cursor:pointer;
+  display:grid;place-items:center;transition:.2s;
+}
+.iconbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+.burger{display:none}
+
+/* ───────────── sections ───────────── */
+section{padding:92px 0;position:relative}
+section+section{border-top:1px solid var(--line-soft)}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+.snum{
+  font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.06em;
+  font-variant-numeric:tabular-nums;padding-top:6px;
+}
+.srule{flex:1;height:1px;background:var(--line);align-self:center;margin-left:4px}
+h1{
+  font-family:'Instrument Serif',Georgia,serif;font-weight:400;
+  font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.02em;
+}
+h1 em{font-style:italic;color:var(--accent)}
+h2{
+  font-family:'Instrument Serif',Georgia,serif;font-weight:400;
+  font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;letter-spacing:-.015em;
+}
+h3{font-size:1.02rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+p{color:var(--ink-2)}
+.prose{max-width:64ch}
+.prose p+p{margin-top:16px}
+
+/* ───────────── hero ───────────── */
+#inicio{padding:104px 0 88px;border-top:none}
+.kicker{
+  font-size:.8rem;font-weight:600;letter-spacing:-.005em;color:var(--accent);
+  margin-bottom:22px;display:flex;align-items:center;gap:11px;
+}
+.kicker::before{content:"";width:26px;height:1.5px;background:var(--accent);flex:none}
+.hero-sub{font-size:1.16rem;max-width:54ch;margin-top:26px;color:var(--ink-2)}
+.figs{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:46px;
+  border-top:1px solid var(--line);
+}
+.fig{padding:20px 34px 4px 0;margin-right:34px;border-right:1px solid var(--line)}
+.fig:last-child{border-right:none;margin-right:0}
+.fig .n{
+  font-family:'Instrument Serif',Georgia,serif;font-size:2.15rem;line-height:1;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+}
+.fig .l{font-size:.78rem;color:var(--ink-3);margin-top:7px;letter-spacing:-.005em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  padding:11px 20px;border-radius:999px;font-size:.87rem;font-weight:500;
+  letter-spacing:-.005em;border:1px solid var(--line);color:var(--ink);
+  background:var(--surface);transition:.2s;
+}
+.btn:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+
+/* ───────────── about ───────────── */
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
+.pillars{display:flex;flex-direction:column;gap:2px}
+.pillar{padding:18px 0;border-top:1px solid var(--line)}
+.pillar:last-child{border-bottom:1px solid var(--line)}
+.pillar h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pillar h3 i{color:var(--accent);font-size:.86rem;width:16px}
+.pillar p{font-size:.88rem;line-height:1.55}
+
+/* ───────────── timeline ───────────── */
+.tl{position:relative}
+.tl-item{
+  display:grid;grid-template-columns:160px 1fr;gap:28px;
+  padding:26px 0;border-top:1px solid var(--line);
+}
+.tl-item:last-child{border-bottom:1px solid var(--line)}
+.tl-date{
+  font-size:.79rem;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  letter-spacing:-.005em;padding-top:3px;
+}
+.tl-org{font-size:.88rem;color:var(--accent);font-weight:500;margin-top:2px}
+.tl-body p{font-size:.9rem;margin-top:9px;line-height:1.55;max-width:62ch}
+
+/* ───────────── projects ───────────── */
+.projects{display:flex;flex-direction:column}
+.proj{
+  display:grid;grid-template-columns:1fr 300px;gap:40px;
+  padding:34px 0;border-top:1px solid var(--line);align-items:start;
+}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.badge{
+  font-size:.68rem;font-weight:600;letter-spacing:.02em;
+  padding:3px 10px;border-radius:999px;white-space:nowrap;
+  background:var(--accent-soft);color:var(--accent);
+}
+.proj p{font-size:.93rem;line-height:1.6}
+.proj-side{display:flex;flex-direction:column;gap:14px;padding-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:.74rem;color:var(--ink-2);letter-spacing:-.005em;
+  border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:var(--surface);
+}
+.plink{
+  font-size:.85rem;font-weight:500;color:var(--accent);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.plink:hover{text-decoration:underline}
+
+/* ───────────── simulator ───────────── */
+.sim{display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:start}
+.sim-controls{display:flex;flex-direction:column;gap:19px}
+.ctrl label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:.83rem;color:var(--ink-2);margin-bottom:9px;font-weight:500;letter-spacing:-.005em;
+}
+.ctrl label b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent);height:3px;cursor:pointer}
+.sim-out{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:22px;border-top:1px solid var(--line)}
+.metric{padding:16px 22px 16px 0;border-right:1px solid var(--line)}
+.metric:last-child{border-right:none}
+.metric .k{font-size:.76rem;color:var(--ink-3);font-weight:600;letter-spacing:-.005em}
+.metric .v{
+  font-family:'Instrument Serif',Georgia,serif;font-size:1.72rem;line-height:1.1;
+  margin-top:6px;letter-spacing:-.015em;font-variant-numeric:tabular-nums;
+}
+.metric .d{font-size:.76rem;color:var(--ink-3);margin-top:6px;line-height:1.45}
+#dist{
+  width:100%;height:200px;display:block;background:var(--surface);
+  border:1px solid var(--line);border-radius:4px;
+}
+.sim-note{font-size:.8rem;color:var(--ink-3);margin-top:14px;line-height:1.55;max-width:70ch}
+
+/* ───────────── lists ───────────── */
+.rows{border-top:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.row .t{font-weight:500;font-size:.94rem;flex:1;min-width:0;letter-spacing:-.005em}
+.row .o{font-size:.83rem;color:var(--ink-2);white-space:nowrap}
+.row .m{font-size:.8rem;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:34px;text-align:right}
+.row .dot{width:5px;height:5px;border-radius:50%;flex:none;align-self:center}
+.dot.gold{background:var(--gold)}
+.dot.blue{background:var(--accent)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
+
+/* ───────────── contact ───────────── */
+.contact-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cbtn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:12px 20px;font-size:.88rem;font-weight:500;letter-spacing:-.005em;transition:.2s;
+}
+.cbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.cbtn i{font-size:.98rem;width:17px;text-align:center}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:var(--ink-3)}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ───────────── reveal ───────────── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .brand{transition:none}
+  html{scroll-behavior:auto}
+  .btn:hover,.cbtn:hover{transform:none}
+}
+
+/* ───────────── responsive ───────────── */
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:38px}
+  .proj{grid-template-columns:1fr;gap:18px}
+  .proj-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
+  .sim{grid-template-columns:1fr;gap:28px}
+  .two-col{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:720px){
+  .burger{display:grid}
+  .navlinks{
+    position:fixed;inset:62px 0 auto 0;background:var(--bg);
+    border-bottom:1px solid var(--line);flex-direction:column;gap:0;
+    margin:0;padding:6px 28px 20px;display:none;
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:.95rem}
+  .navlinks a::after{display:none}
+  .tools{margin-left:auto}
+  section{padding:64px 0}
+  #inicio{padding:70px 0 62px}
+  .tl-item{grid-template-columns:1fr;gap:8px}
+  .sim-out{grid-template-columns:1fr;border-top:none}
+  .metric{border-right:none;border-top:1px solid var(--line);padding:14px 0}
+  .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .fig{padding:16px 14px 4px 0;margin-right:0}
+  .fig .n{font-size:1.75rem}
+  .fig .l{font-size:.73rem}
+  .row{flex-wrap:wrap;gap:4px 14px}
+  .row .t{flex-basis:calc(100% - 22px)}
+}
+</style>
 </head>
 <body>
-    <!-- Header y Navegación -->
-    <header>
-        <nav>
-            <a href="#" class="logo">J<span>TR</span></a>
-            <button class="hamburger" aria-label="Menú de navegación">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="#hero">Inicio</a></li>
-                <li><a href="#about">Sobre Mí</a></li>
-                <li><a href="#timeline">Trayectoria</a></li>
-                <li><a href="#projects">Proyectos</a></li>
-                <li><a href="#awards">Reconocimientos</a></li>
-                <li><a href="#certifications">Certificaciones</a></li>
-                <li><a href="#contact">Contacto</a></li>
-            </ul>
-            <div class="header-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar modo claro/oscuro">
-                    <i class="fas fa-moon"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <div class="hero-bg">
-            <div class="animated-bg"></div>
-            <div class="stock-ticker" id="stock-ticker"></div>
-        </div>
-        <div class="container hero-content">
-            <div class="avatar-3d" data-aos="zoom-in">
-                <div class="avatar-face front">JTR</div>
-                <div class="avatar-face back">JTR</div>
-            </div>
-            <h1 data-aos="fade-up" data-aos-delay="200">Javier Torres Rubio</h1>
-            <p data-aos="fade-up" data-aos-delay="300">Actuario &amp; Analista de Riesgos Cuantitativos — Mercados Financieros</p>
-            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
-                <a href="#contact" class="btn">Contactar</a>
-            </div>
-        </div>
-    </section>
+<header>
+  <div class="wrap navbar">
+    <a href="#inicio" class="brand">Javier Torres Rubio</a>
+    <nav class="navlinks" id="nav">
+      <a href="#sobre" data-i18n="nav.about">Sobre mí</a>
+      <a href="#trayectoria" data-i18n="nav.path">Trayectoria</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#riesgo" data-i18n="nav.sim">Simulador</a>
+      <a href="#reconocimientos" data-i18n="nav.awards">Reconocimientos</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="langBtn" aria-label="Language">EN</button>
+      <button class="iconbtn burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
 
-    <!-- Sobre Mí Mejorado -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Sobre Mí</h2>
-            <div class="about-container">
-                <div class="about-text" data-aos="fade-up">
-                    <p>Actuario en formación (Máster en Ciencias Actuariales y Financieras, Universidad Carlos III de Madrid), con especial interés en las finanzas cuantitativas, el riesgo de mercado y contraparte, y los mercados financieros. Experiencia en Banca Corporativa en BNP Paribas CIB, monitorizando transacciones de mercado, y actualmente en AXA automatizando procesos de tarificación.</p>
-                    <p>Mi perfil técnico combina formación estadística/matemática (Máster en Ciencias Actuariales) y económica (Grado en Economía Financiera y Actuarial), aplicada tanto al sector asegurador como a la modelización de mercados financieros mediante Python, R y machine learning.</p>                 
-                    <div class="about-highlights">
-                        <div class="highlight-item" data-aos="fade-up" data-aos-delay="200">
-                            <div class="highlight-icon">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <h4>Riesgo Cuantitativo y Mercados Financieros</h4>
-                            <p>Modelización de riesgo, VaR/TVaR y simulación de mercado</p>
-                        </div>
-                        <div class="highlight-item" data-aos="fade-up" data-aos-delay="300">
-                            <div class="highlight-icon">
-                                <i class="fas fa-code"></i>
-                            </div>
-                            <h4>Automatización de Procesos</h4>
-                            <p>Optimización con Python, R y VBA</p>
-                        </div>
-                        <div class="highlight-item" data-aos="fade-up" data-aos-delay="400">
-                            <div class="highlight-icon">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <h4>Excelencia Académica</h4>
-                            <p>6 Matrículas de Honor</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main>
 
-    <!-- Timeline -->
-    <section id="timeline">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Mi Trayectoria</h2>
-            <div class="timeline">
-                <div class="timeline-item" data-aos="fade-left">
-                    <div class="timeline-content">
-                        <span class="timeline-date"> Abr 2026 - Actualidad </span>
-                        <h3 class="timeline-title">Actuarial Digital Business & Motor Pricing - AXA</h3>
-                        <p class="timeline-desc">Automatización de procesos de tarificación con Python, desarrollo de código vía API para conectar Akur8 y Databricks, y construcción de variables para los modelos de regresión de tarificación de motos y coches.</p>
-                    </div>
-                </div>
-                <div class="timeline-item" data-aos="fade-right">
-                    <div class="timeline-content">
-                        <span class="timeline-date">2024 - 2026 </span>
-                        <h3 class="timeline-title">Máster en Ciencias Actuariales y Financieras</h3>
-                        <p class="timeline-desc">Universidad Carlos III de Madrid. Formación avanzada en valoración de derivados, técnicas estadísticas y procesos estocásticos. TFM sobre generación de escenarios sintéticos (TimeGAN) y aprendizaje por refuerzo aplicado al IBEX 35.</p>
-                    </div>
-                </div>
-                <div class="timeline-item" data-aos="fade-left">
-                    <div class="timeline-content">
-                        <span class="timeline-date">Mar 2024 – Ago 2024</span>
-                        <h3 class="timeline-title">Analista - BNP Paribas CIB</h3>
-                        <p class="timeline-desc">Gestión de operaciones bursátiles, compliance, verificación de pagos de dividendos y monitoreo del índice Euribor.</p>
-                    </div>
-                </div>
-                <div class="timeline-item" data-aos="fade-right">
-                    <div class="timeline-content">
-                        <span class="timeline-date">2020 – 2024</span>
-                        <h3 class="timeline-title">Grado en Economía Financiera y Actuarial</h3>
-                        <p class="timeline-desc">Universidad Rey Juan Carlos. Delegado. 13 asignaturas calificadas con Sobresaliente.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ══ HERO ══ -->
+<section id="inicio">
+  <div class="wrap">
+    <div class="kicker" data-i18n="hero.role">Actuario en AXA</div>
+    <h1>Javier Torres Rubio</h1>
+    <p class="hero-sub" data-i18n="hero.sub">Tarificación no vida en el equipo de Actuarial Digital Business y Motor Pricing de AXA. Antes, Securities Services en BNP Paribas CIB.</p>
 
-    <!-- Proyectos Destacados (reemplaza Competencias) -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Proyectos Destacados</h2>
-            <div class="projects-container">
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3 class="project-title">Desarrollo Cartera de Inversión</h3>
-                    <p class="project-desc"> Creación de una app de Shiny en R, en la que se puede ver la predicción 3 steps-ahead de los movimientos búrsatiles de los activos que conforman la cartera, además de distintas métricas. Todo ello sincronizado en tiempo real mediante web-scrapping.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">R</span>
-                        <span class="tech-tag">Shiny</span>
-                        <span class="tech-tag">Web Scrapping</span>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-icon">
-                        <i class="fas fa-calculator"></i>
-                    </div>
-                    <h3 class="project-title">Modelo Interno Parcial Aseguradora</h3>
-                    <p class="project-desc"> Creación de un modelo actuarial para una cartera de asegurados, obteniendo métricas como el Best-Estimate, el capital económico, el VaR y el T-VaR, de cada uno de los riesgos y del modelo completo.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">R</span>
-                        <span class="tech-tag">Stress Testing</span>
-                        <span class="tech-tag">VaR</span>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="project-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3 class="project-title">Trabajo Fin de Máster</h3>
-                    <p class="project-desc">"Synthetic Scenario Generation as a Simulation Environment for the IBEX 35": aplicación de TimeGAN y PPO (aprendizaje por refuerzo) a la simulación de mercado y gestión activa de carteras.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">TimeGAN</span>
-                        <span class="tech-tag">Reinforcement Learning</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Simulador de Risk Modeling -->
-            <div class="simulator-container" data-aos="fade-up" data-aos-delay="500">
-                <div class="simulator-header" id="simulator-toggle">
-                    <h3>Simulador de Risk Modeling</h3>
-                    <button class="simulator-toggle">
-                        <i class="fas fa-chevron-down"></i>
-                    </button>
-                </div>
-                <div class="simulator-content" id="simulator-content">
-                    <div class="simulator-controls">
-                        <div class="control-group">
-                            <label for="initialInvestment">Inversión Inicial (€)</label>
-                            <input type="number" id="initialInvestment" value="10000" min="1000" step="1000">
-                        </div>
-                        <div class="control-group">
-                            <label for="volatility">Volatilidad (%)</label>
-                            <input type="number" id="volatility" value="15" min="5" max="50" step="1">
-                        </div>
-                        <div class="control-group">
-                            <label for="timeHorizon">Horizonte Temporal (días)</label>
-                            <input type="number" id="timeHorizon" value="10" min="1" max="365" step="1">
-                        </div>
-                        <div class="control-group">
-                            <label for="confidenceLevel">Nivel de Confianza (%)</label>
-                            <input type="number" id="confidenceLevel" value="95" min="90" max="99" step="1">
-                        </div>
-                    </div>
-                    <div class="simulator-results">
-                        <div class="result-card">
-                            <div class="result-label">Value at Risk (VaR)</div>
-                            <div class="result-value" id="varResult">€ 0</div>
-                            <div class="result-label">Pérdida máxima esperada</div>
-                        </div>
-                        <div class="result-card">
-                            <div class="result-label">Expected Shortfall</div>
-                            <div class="result-value" id="esResult">€ 0</div>
-                            <div class="result-label">Pérdida media en el peor %</div>
-                        </div>
-                        <div class="result-card">
-                            <div class="result-label">Stress Testing</div>
-                            <div class="result-value" id="stressResult">€ 0</div>
-                            <div class="result-label">Escenario adverso</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reconocimientos -->
-    <section id="awards">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Reconocimientos y Premios</h2>
-            <div class="awards-container">
-                <div class="award-item" data-aos="fade-up" data-aos-delay="200">
-                    <h3 class="award-title">Matrícula de Honor en Contabilidad de Entidades de Seguros</h3>
-                    <div class="award-issuer">Universidad Carlos III de Madrid</div>
-                    <div class="award-date">Enero 2025</div>
-                    <p class="award-desc">Expedida por UC3M</p>
-                </div>
-                <div class="award-item" data-aos="fade-up" data-aos-delay="300">
-                    <h3 class="award-title">Matrícula de Honor en Prácticas Externas</h3>
-                    <div class="award-issuer">Universidad Rey Juan Carlos</div>
-                    <div class="award-date">Junio 2024</div>
-                    <p class="award-desc">Expedida por URJC</p>
-                </div>
-                <div class="award-item" data-aos="fade-up" data-aos-delay="400">
-                    <h3 class="award-title">Matrícula de Honor en Dirección de Ventas</h3>
-                    <div class="award-issuer">Universidad Rey Juan Carlos</div>
-                    <div class="award-date">Mayo 2023</div>
-                    <p class="award-desc">Expedida por URJC</p>
-                </div>
-                <div class="award-item" data-aos="fade-up" data-aos-delay="500">
-                    <h3 class="award-title">Matrícula de Honor en Finanzas Corporativas</h3>
-                    <div class="award-issuer">Universidad Rey Juan Carlos</div>
-                    <div class="award-date">Mayo 2023</div>
-                    <p class="award-desc">Expedida por URJC</p>
-                </div>
-                <div class="award-item" data-aos="fade-up" data-aos-delay="600">
-                    <h3 class="award-title">Matrícula de Honor en Introducción a la Estadística</h3>
-                    <div class="award-issuer">Universidad Rey Juan Carlos</div>
-                    <div class="award-date">Enero 2022</div>
-                    <p class="award-desc">Expedida por URJC</p>
-                </div>
-                <div class="award-item" data-aos="fade-up" data-aos-delay="700">
-                    <h3 class="award-title">Matrícula de Honor en Introducción al Derecho</h3>
-                    <div class="award-issuer">Universidad Rey Juan Carlos</div>
-                    <div class="award-date">Enero 2021</div>
-                    <p class="award-desc">Expedida por URJC</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificaciones -->
-    <section id="certifications">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Licencias y Certificaciones</h2>
-            <div class="certs-container">
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="200">
-                    <h3 class="cert-title">Global Private Bank Job Simulation</h3>
-                    <div class="cert-issuer">JPMorgan Chase</div>
-                    <div class="cert-date">Noviembre 2023</div>
-                    <div class="cert-skills">
-                        <span class="skill-tag">Problem Solving</span>
-                        <span class="skill-tag">Communication</span>
-                        <span class="skill-tag">Presentation</span>
-                        <span class="skill-tag">Relationship Skills</span>
-                    </div>
-                </div>
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="300">
-                    <h3 class="cert-title">FCE B2 First</h3>
-                    <div class="cert-issuer">Cambridge University Press & Assessment</div>
-                    <div class="cert-date">Septiembre 2023</div>
-                    <div class="cert-skills">
-                        <span class="skill-tag">English</span>
-                    </div>
-                </div>
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="400">
-                    <h3 class="cert-title">SAS Programming 1: Essentials</h3>
-                    <div class="cert-issuer">SAS</div>
-                    <div class="cert-date">Julio 2023</div>
-                    <div class="cert-skills">
-                        <span class="skill-tag">SAS Base</span>
-                    </div>
-                </div>
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="500">
-                    <h3 class="cert-title">SAS Programming for R Users</h3>
-                    <div class="cert-issuer">SAS</div>
-                    <div class="cert-date">Junio 2023</div>
-                </div>
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="600">
-                    <h3 class="cert-title">Data Literacy Essentials</h3>
-                    <div class="cert-issuer">SAS</div>
-                    <div class="cert-date">Mayo 2023</div>
-                    <div class="cert-skills">
-                        <span class="skill-tag">Alfabetización</span>
-                    </div>
-                </div>
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="700">
-                    <h3 class="cert-title">Comercio Electrónico</h3>
-                    <div class="cert-issuer">Google Activate</div>
-                    <div class="cert-date">Julio 2022</div>
-                </div>
-                <div class="cert-item" data-aos="fade-up" data-aos-delay="800">
-                    <h3 class="cert-title">Fundamentos Marketing Digital</h3>
-                    <div class="cert-issuer">Google Activate</div>
-                    <div class="cert-date">Junio 2022</div>
-                </div>
-            </div>
-
-    <!-- Contacto - iPhone -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Contacto</h2>
-            <div class="iphone-container">
-                <div class="iphone" data-aos="flip-left" data-aos-delay="300">
-                    <div class="iphone-screen">
-                        <div class="dynamic-island"></div>
-                        <div class="notifications-container" id="notifications-container">
-                            <!-- Las notificaciones se generarán dinámicamente con JavaScript -->
-                        </div>
-                        <div class="iphone-footer">
-                            Desliza para más opciones de contacto
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="social-links">
-                <a href="https://linkedin.com/in/javier-torres-rubio" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:javiertorresrubio9@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                <a href="tel:+34654609650" aria-label="Teléfono"><i class="fas fa-phone"></i></a>
-                <a href="https://wa.me/34654609650" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <p>&copy; 2025 JTR. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <!-- Firma de desarrollo -->
-    <div class="dev-signature">
-        <p>Website entirely developed by Javier Torres Rubio</p>
+    <div class="figs">
+      <div class="fig"><div class="n" data-i18n="fig.1n">8,71</div><div class="l" data-i18n="fig.1">Máster, UC3M</div></div>
+      <div class="fig"><div class="n">+20%</div><div class="l" data-i18n="fig.2">Conversión, AXA</div></div>
+      <div class="fig"><div class="n">7</div><div class="l" data-i18n="fig.3">Matrículas de honor</div></div>
     </div>
 
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Inicializar AOS
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true
-        });
+    <div class="hero-cta">
+      <a class="btn primary" href="#proyectos"><span data-i18n="hero.cta1">Ver proyectos</span><i class="fas fa-arrow-down"></i></a>
+      <a class="btn" href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      <a class="btn" href="https://github.com/Javi7899" target="_blank" rel="noopener"><i class="fab fa-github"></i>GitHub</a>
+    </div>
+  </div>
+</section>
 
-        // Efecto de scroll para el header
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+<!-- ══ SOBRE MÍ ══ -->
+<section id="sobre">
+  <div class="wrap rv">
+    <div class="shead">
+      <span class="snum">01</span>
+      <h2 data-i18n="about.h2">Sobre mí</h2>
+      <span class="srule"></span>
+    </div>
+    <div class="about-grid">
+      <div class="prose">
+        <p data-i18n="about.p1">Trabajo en el equipo de Actuarial Digital Business y Motor Pricing de AXA. Construyo en Python las variables explicativas que alimentan los modelos de regresión de tarificación de coche y moto, y escribo las integraciones por API entre Akur8 y Databricks, para que modelos y bases de datos pasen de una plataforma a otra sin que nadie exporte ficheros a mano.</p>
+        <p data-i18n="about.p2">Encontré un error en uno de nuestros modelos de tarificación. Corregirlo subió la tasa de conversión un 20% sobre un volumen alto de primas.</p>
+        <p data-i18n="about.p3">Máster en Ciencias Actuariales y Financieras por la Universidad Carlos III de Madrid, 8,71 sobre 10, con matrícula de honor en el TFM. Antes del máster pasé seis meses en BNP Paribas CIB, en Securities Services, ejecutando órdenes de renta variable en mercados del sur de Europa y conciliando las carteras de los clientes al cierre de cada día.</p>
+        <p data-i18n="about.p4">Fuera del trabajo corro. Tres medias maratones y entrenando la primera completa. De ahí salió BeatSleep, una app para iPhone y Apple Watch que ya está publicada en la App Store.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3><i class="fas fa-chart-line"></i><span data-i18n="about.c1t">Tarificación no vida</span></h3>
+          <p data-i18n="about.c1d">Modelos de regresión para coche y moto, construcción de variables y automatización del proceso en Python.</p>
+        </div>
+        <div class="pillar">
+          <h3><i class="fas fa-shield-halved"></i><span data-i18n="about.c2t">Riesgo cuantitativo</span></h3>
+          <p data-i18n="about.c2d">VaR y TVaR al 99,5% en un modelo interno parcial, siguiendo el enfoque de capital regulatorio de Solvencia II.</p>
+        </div>
+        <div class="pillar">
+          <h3><i class="fas fa-diagram-project"></i><span data-i18n="about.c3t">Machine learning</span></h3>
+          <p data-i18n="about.c3d">Escenarios sintéticos con TimeGAN y aprendizaje por refuerzo aplicado a la gestión de carteras.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Menú Hamburguesa
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            
-            // Prevenir scroll del body cuando el menú está abierto
-            if (navLinks.classList.contains('active')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = 'auto';
-            }
-        });
+<!-- ══ TRAYECTORIA ══ -->
+<section id="trayectoria">
+  <div class="wrap rv">
+    <div class="shead">
+      <span class="snum">02</span>
+      <h2 data-i18n="path.h2">Trayectoria</h2>
+      <span class="srule"></span>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date" data-i18n="path.d1">Abr 2026 — Actualidad</div>
+        <div class="tl-body">
+          <h3 data-i18n="path.t1">Motor Pricing &amp; Actuarial Digital Business</h3>
+          <div class="tl-org">AXA</div>
+          <p data-i18n="path.p1">Variables explicativas para los modelos de tarificación de coche y moto, integraciones por API entre Akur8 y Databricks, y sustitución de flujos manuales de Excel por scripts de Python que consolidan y validan ficheros de tarificación de gran volumen.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date" data-i18n="path.d2">Sep 2024 — Jun 2026</div>
+        <div class="tl-body">
+          <h3 data-i18n="path.t2">Máster en Ciencias Actuariales y Financieras</h3>
+          <div class="tl-org">Universidad Carlos III de Madrid</div>
+          <p data-i18n="path.p2">8,71 sobre 10. Matrícula de honor en el TFM. Tarificación no vida, estadística actuarial, procesos estocásticos, series temporales y análisis multivariante.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date" data-i18n="path.d3">Mar 2024 — Ago 2024</div>
+        <div class="tl-body">
+          <h3 data-i18n="path.t3">Securities Services Operations</h3>
+          <div class="tl-org">BNP Paribas CIB</div>
+          <p data-i18n="path.p3">Ejecución de órdenes de venta de renta variable en mercados del sur de Europa, conciliación diaria de las carteras de clientes, campañas de dividendos y control de la liquidación de cada operación.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date" data-i18n="path.d4">Sep 2020 — Jun 2024</div>
+        <div class="tl-body">
+          <h3 data-i18n="path.t4">Grado en Economía Financiera y Actuarial</h3>
+          <div class="tl-org">Universidad Rey Juan Carlos</div>
+          <p data-i18n="path.p4">8,3 sobre 10. Delegado de curso y seis matrículas de honor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Cerrar menú al hacer clic en un enlace
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            });
-        });
+<!-- ══ PROYECTOS ══ -->
+<section id="proyectos">
+  <div class="wrap rv">
+    <div class="shead">
+      <span class="snum">03</span>
+      <h2 data-i18n="proj.h2">Proyectos</h2>
+      <span class="srule"></span>
+    </div>
+    <div class="projects">
 
-        // Toggle de tema claro/oscuro
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-        
-        // Comprobar si hay una preferencia guardada
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            if (savedTheme === 'dark') {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-            }
-        }
-        
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            if (currentTheme === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-                
-        // Efecto de rotación 3D para el iPhone
-        const iphone = document.querySelector('.iphone');
-        if (iphone) {
-            document.addEventListener('mousemove', (e) => {
-                const x = (window.innerWidth / 2 - e.clientX) / 25;
-                const y = (window.innerHeight / 2 - e.clientY) / 25;
-                iphone.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
-            });
-        }
+      <article class="proj">
+        <div>
+          <div class="proj-head">
+            <h3 data-i18n="proj.1t">Escenarios sintéticos para el IBEX 35</h3>
+            <span class="badge" data-i18n="proj.1b">Trabajo Fin de Máster</span>
+          </div>
+          <p data-i18n="proj.1d">Generé caminos de mercado que nunca ocurrieron con una TimeGAN y entrené dentro de ellos un agente PPO para gestionar una cartera. La idea era entrenarlo sobre mercados que no existieron y ver si aportaba valor esta metodología. Calificado con matrícula de honor.</p>
+        </div>
+        <div class="proj-side">
+          <div class="tags"><span class="tag">Python</span><span class="tag">TimeGAN</span><span class="tag">PPO</span><span class="tag">PyTorch</span></div>
+        </div>
+      </article>
 
-        // Sistema de notificaciones para el iPhone (siempre 3 visibles)
-        const notifications = [
-            {
-                app: 'LinkedIn',
-                text: 'Pinche aqui para conectar en LinkedIn',
-                time: 'Ahora',
-                type: 'linkedin',
-                action: () => window.open('https://linkedin.com/in/javier-torres-rubio', '_blank')
-            },
-            {
-                app: 'Email',
-                text: 'Consulta sobre mi perfil profesional',
-                time: 'Hace 5 min',
-                type: 'email',
-                action: () => location.href='mailto:javiertorresrubio9@gmail.com'
-            },
-            {
-                app: 'Llamada',
-                text: 'Pinche aqui para llamar',
-                time: 'Hace 20 min',
-                type: 'call',
-                action: () => location.href='tel:+34654609650'
-            },
-            {
-                app: 'WhatsApp',
-                text: 'Pinche aquí para cualquier duda',
-                time: 'Ayer',
-                type: 'whatsapp',
-                action: () => window.open('https://wa.me/34654609650', '_blank')
-            },
-            {
-                app: 'Oferta de Trabajo',
-                text: 'Pinche aqui para ver mi perfil',
-                time: 'Ayer',
-                type: 'job-offer',
-                action: () => window.open('https://linkedin.com/in/javier-torres-rubio', '_blank')
-            },
-            {
-                app: 'LinkedIn',
-                text: '+5 nuevas conexiones esta semana',
-                time: 'Hace 2 días',
-                type: 'linkedin',
-                action: () => window.open('https://linkedin.com/in/javier-torres-rubio', '_blank')
-            },
-            {
-                app: 'Email',
-                text: 'Invitación a evento de finanzas cuantitativas',
-                time: 'Hace 3 días',
-                type: 'email',
-                action: () => location.href='mailto:javiertorresrubio9@gmail.com'
-            }
-        ];
+      <article class="proj">
+        <div>
+          <div class="proj-head">
+            <h3 data-i18n="proj.2t">Modelo interno parcial</h3>
+            <span class="badge" data-i18n="proj.2b">Solvencia II</span>
+          </div>
+          <p data-i18n="proj.2d">Modelo actuarial sobre una cartera de asegurados que calcula el Best Estimate, el capital económico y el VaR y TVaR al 99,5% de cada riesgo y del agregado.</p>
+        </div>
+        <div class="proj-side">
+          <div class="tags"><span class="tag">R</span><span class="tag">VaR</span><span class="tag">TVaR</span><span class="tag" data-i18n="tag.stress">Stress testing</span></div>
+        </div>
+      </article>
 
-        const notificationsContainer = document.getElementById('notifications-container');
-        let activeNotifications = [];
-        let notificationCounter = 0;
+      <article class="proj">
+        <div>
+          <div class="proj-head">
+            <h3 data-i18n="proj.3t">BeatSleep</h3>
+            <span class="badge" data-i18n="proj.3b">App Store</span>
+          </div>
+          <p data-i18n="proj.3d">App para iPhone y Apple Watch que baja tu frecuencia cardíaca mientras duermes. El reloj lee tu pulso, vibra un poco por debajo y el corazón tiende a seguirlo. Escribí todo: la app de iPhone, la del Watch, los widgets, las complicaciones y los scripts que publican cada versión. Está en la App Store en siete idiomas.</p>
+        </div>
+        <div class="proj-side">
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">watchOS</span><span class="tag">HealthKit</span></div>
+          <a class="plink" href="https://apps.apple.com/app/id6805001777" target="_blank" rel="noopener"><i class="fab fa-app-store-ios"></i><span data-i18n="proj.3l">Ver en la App Store</span></a>
+        </div>
+      </article>
 
-        function showNotification() {
-            // Si ya hay 3 notificaciones, eliminar la más antigua
-            if (activeNotifications.length >= 3) {
-                const oldestNotification = activeNotifications.shift();
-                oldestNotification.classList.add('hiding');
-                setTimeout(() => {
-                    notificationsContainer.removeChild(oldestNotification);
-                }, 300);
-            }
+    </div>
+  </div>
+</section>
 
-            // Crear nueva notificación
-            const notificationData = notifications[notificationCounter % notifications.length];
-            const notificationEl = document.createElement('div');
-            notificationEl.className = 'notification';
-            notificationEl.style.top = `${activeNotifications.length * 110 + 10}px`;
-            notificationEl.innerHTML = `
-                <div class="notification-icon ${notificationData.type}">
-                    <i class="fab fa-${notificationData.type === 'call' ? 'phone' : notificationData.type}"></i>
-                </div>
-                <div class="notification-content">
-                    <div class="notification-app">${notificationData.app}</div>
-                    <div class="notification-text">${notificationData.text}</div>
-                    <div class="notification-time">${notificationData.time}</div>
-                </div>
-            `;
-            
-            notificationEl.addEventListener('click', notificationData.action);
-            notificationsContainer.appendChild(notificationEl);
-            
-            // Animar la entrada
-            setTimeout(() => {
-                notificationEl.classList.add('show');
-            }, 50);
+<!-- ══ SIMULADOR ══ -->
+<section id="riesgo">
+  <div class="wrap rv">
+    <div class="shead">
+      <span class="snum">04</span>
+      <h2 data-i18n="sim.h2">Value at Risk y Expected Shortfall</h2>
+      <span class="srule"></span>
+    </div>
+    <p class="prose" style="margin-bottom:34px" data-i18n="sim.intro">Mueve los parámetros y mira cómo se desplaza la cola de la distribución. Es el mismo cálculo paramétrico que hay detrás del capital regulatorio, reducido a su forma más simple.</p>
+    <div class="sim">
+      <div class="sim-controls">
+        <div class="ctrl">
+          <label for="inv"><span data-i18n="sim.inv">Inversión</span><b id="invV">100.000 €</b></label>
+          <input type="range" id="inv" min="10000" max="1000000" step="10000" value="100000">
+        </div>
+        <div class="ctrl">
+          <label for="vol"><span data-i18n="sim.vol">Volatilidad anual</span><b id="volV">20%</b></label>
+          <input type="range" id="vol" min="1" max="60" step="1" value="20">
+        </div>
+        <div class="ctrl">
+          <label for="hor"><span data-i18n="sim.hor">Horizonte</span><b id="horV">10 d</b></label>
+          <input type="range" id="hor" min="1" max="252" step="1" value="10">
+        </div>
+        <div class="ctrl">
+          <label for="conf"><span data-i18n="sim.conf">Confianza</span><b id="confV">99,5%</b></label>
+          <input type="range" id="conf" min="90" max="99.9" step="0.1" value="99.5">
+        </div>
+      </div>
+      <div>
+        <div class="sim-out">
+          <div class="metric">
+            <div class="k">VaR</div><div class="v" id="varV">—</div>
+            <div class="d" data-i18n="sim.varD">Pérdida que solo se supera con probabilidad 1 − α</div>
+          </div>
+          <div class="metric">
+            <div class="k">TVaR</div><div class="v" id="esV">—</div>
+            <div class="d" data-i18n="sim.esD">Pérdida media condicionada a superar el VaR</div>
+          </div>
+          <div class="metric">
+            <div class="k" data-i18n="sim.shockK">Shock 3σ</div><div class="v" id="ssV">—</div>
+            <div class="d" data-i18n="sim.shockD">Movimiento adverso de tres desviaciones típicas</div>
+          </div>
+        </div>
+        <canvas id="dist" width="1000" height="400" aria-label="Distribución de pérdidas y ganancias"></canvas>
+        <p class="sim-note" data-i18n="sim.note">Supuesto: rendimientos normales de media cero, volatilidad escalada por la raíz del tiempo sobre 252 días hábiles. Un modelo real usaría colas más pesadas, pero la intuición de la cola es la misma.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-            // Añadir a la lista de notificaciones activas
-            activeNotifications.push(notificationEl);
+<!-- ══ RECONOCIMIENTOS ══ -->
+<section id="reconocimientos">
+  <div class="wrap rv">
+    <div class="shead">
+      <span class="snum">05</span>
+      <h2 data-i18n="aw.h2">Reconocimientos</h2>
+      <span class="srule"></span>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom:14px" data-i18n="aw.sub">Siete matrículas de honor</h3>
+        <div class="rows">
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.1">Trabajo Fin de Máster</span><span class="o">UC3M</span><span class="m">2026</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.2">Contabilidad de Entidades de Seguros</span><span class="o">UC3M</span><span class="m">2025</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.3">Prácticas Externas</span><span class="o">URJC</span><span class="m">2024</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.4">Dirección de Ventas</span><span class="o">URJC</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.5">Finanzas Corporativas</span><span class="o">URJC</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.6">Introducción a la Estadística</span><span class="o">URJC</span><span class="m">2022</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.7">Introducción al Derecho</span><span class="o">URJC</span><span class="m">2021</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px" data-i18n="cert.h2">Licencias y certificaciones</h3>
+        <div class="rows">
+          <div class="row"><span class="dot blue"></span><span class="t">Global Private Bank Job Simulation</span><span class="o">JPMorgan</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot blue"></span><span class="t">FCE B2 First</span><span class="o">Cambridge</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot blue"></span><span class="t">SAS Programming 1: Essentials</span><span class="o">SAS</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot blue"></span><span class="t">SAS Programming for R Users</span><span class="o">SAS</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot blue"></span><span class="t">Data Literacy Essentials</span><span class="o">SAS</span><span class="m">2023</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            // Avanzar al siguiente índice
-            notificationCounter++;
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+  <div class="wrap rv">
+    <div class="shead">
+      <span class="snum">06</span>
+      <h2 data-i18n="ct.h2">Hablemos</h2>
+      <span class="srule"></span>
+    </div>
+    <p class="prose" data-i18n="ct.p">Abierto a posiciones de tarificación, riesgo y perfil cuantitativo. Escríbeme por donde te resulte más cómodo.</p>
+    <div class="contact-grid">
+      <a class="cbtn" href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      <a class="cbtn" href="mailto:javiertorresrubio9@gmail.com"><i class="fas fa-envelope"></i><span data-i18n="ct.mail">Correo</span></a>
+      <a class="cbtn" href="https://wa.me/34654609650" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+      <a class="cbtn" href="tel:+34654609650"><i class="fas fa-phone"></i><span data-i18n="ct.tel">Teléfono</span></a>
+      <a class="cbtn" href="https://github.com/Javi7899" target="_blank" rel="noopener"><i class="fab fa-github"></i>GitHub</a>
+    </div>
+  </div>
+</section>
 
-            // Programar siguiente notificación
-            setTimeout(showNotification, 3000);
-        }
+</main>
 
-        // Iniciar el ciclo de notificaciones
-        setTimeout(showNotification, 1000);
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Javier Torres Rubio</span>
+    <span data-i18n="foot.made">Diseñada y escrita por mí</span>
+  </div>
+</footer>
 
-        // Fondo animado de ticker de bolsa con mejoras
-        function createStockTicker() {
-            const stockTicker = document.getElementById('stock-ticker');
-            const stocks = [
-                { symbol: 'AAPL', price: 178.72, change: 1.24 },
-                { symbol: 'MSFT', price: 407.81, change: 2.36 },
-                { symbol: 'GOOGL', price: 176.52, change: -0.45 },
-                { symbol: 'AMZN', price: 179.61, change: 0.87 },
-                { symbol: 'TSLA', price: 251.52, change: -1.23 },
-                { symbol: 'NVDA', price: 126.57, change: 3.42 },
-                { symbol: 'JPM', price: 198.21, change: 0.67 },
-                { symbol: 'V', price: 274.89, change: -0.32 }
-            ];
+<script>
+/* ═══════════ i18n ═══════════ */
+const EN = {
+  "nav.about":"About","nav.path":"Background","nav.projects":"Projects","nav.sim":"Simulator",
+  "nav.awards":"Awards","nav.contact":"Contact",
 
-            // Crear múltiples elementos de acciones que flotarán
-            for (let i = 0; i < 20; i++) {
-                const stock = stocks[Math.floor(Math.random() * stocks.length)];
-                const stockItem = document.createElement('div');
-                stockItem.className = 'stock-item';
-                
-                const changeClass = stock.change >= 0 ? 'change-positive' : 'change-negative';
-                const changeSign = stock.change >= 0 ? '+' : '';
-                
-                stockItem.innerHTML = `${stock.symbol} $${stock.price.toFixed(2)} <span class="${changeClass}">${changeSign}${stock.change}%</span>`;
-                
-                // Posición aleatoria
-                stockItem.style.left = `${Math.random() * 90}%`;
-                stockItem.style.animationDelay = `${Math.random() * 2}s`;
-                stockItem.style.animationDuration = `${15 + Math.random() * 10}s`;
-                
-                stockTicker.appendChild(stockItem);
-                
-                // Hacer que aparezcan gradualmente
-                setTimeout(() => {
-                    stockItem.style.opacity = '1';
-                }, 100 + i * 200);
-            }
-        }
+  "hero.role":"Actuary at AXA",
+  "hero.sub":"Non-life pricing in the Actuarial Digital Business and Motor Pricing team at AXA. Before that, Securities Services at BNP Paribas CIB.",
+  "fig.1n":"8.71",
+  "fig.1":"MSc, UC3M","fig.2":"Conversion, AXA","fig.3":"Top-marks distinctions",
+  "hero.cta1":"See projects",
 
-        // Simulador de Risk Modeling colapsable
-        function setupRiskSimulator() {
-            const simulatorToggle = document.getElementById('simulator-toggle');
-            const simulatorContent = document.getElementById('simulator-content');
-            const toggleIcon = simulatorToggle.querySelector('.simulator-toggle i');
-            
-            simulatorToggle.addEventListener('click', () => {
-                simulatorContent.classList.toggle('expanded');
-                toggleIcon.classList.toggle('fa-chevron-down');
-                toggleIcon.classList.toggle('fa-chevron-up');
-                simulatorToggle.querySelector('.simulator-toggle').classList.toggle('rotated');
-                
-                // Si se expande, calcular métricas
-                if (simulatorContent.classList.contains('expanded')) {
-                    calculateRiskMetrics();
-                }
-            });
-            
-            const inputs = document.querySelectorAll('.simulator-controls input');
-            inputs.forEach(input => {
-                input.addEventListener('input', calculateRiskMetrics);
-            });
-            
-            // Calcular métricas iniciales si está expandido
-            if (simulatorContent.classList.contains('expanded')) {
-                calculateRiskMetrics();
-            }
-        }
-        
-        function calculateRiskMetrics() {
-            const initialInvestment = parseFloat(document.getElementById('initialInvestment').value);
-            const volatility = parseFloat(document.getElementById('volatility').value) / 100;
-            const timeHorizon = parseFloat(document.getElementById('timeHorizon').value);
-            const confidenceLevel = parseFloat(document.getElementById('confidenceLevel').value) / 100;
-            
-            // Cálculo simplificado de métricas de riesgo
-            const zScore = Math.sqrt(-2 * Math.log(1 - confidenceLevel)); // Aproximación
-            
-            const varValue = initialInvestment * volatility * Math.sqrt(timeHorizon/252) * zScore;
-            const esValue = initialInvestment * volatility * Math.sqrt(timeHorizon/252) * (zScore + (Math.exp(-zScore*zScore/2))/(Math.sqrt(2*Math.PI)*(1-confidenceLevel)));
-            const stressValue = initialInvestment * volatility * 2.5; // Escenario de estrés (250% de la volatilidad)
-            
-            document.getElementById('varResult').textContent = `€ ${varValue.toFixed(2)}`;
-            document.getElementById('esResult').textContent = `€ ${esValue.toFixed(2)}`;
-            document.getElementById('stressResult').textContent = `€ ${stressValue.toFixed(2)}`;
-        }
+  "about.h2":"About",
+  "about.p1":"I work in the Actuarial Digital Business and Motor Pricing team at AXA. I build in Python the explanatory variables that feed our regression models for motor and motorcycle pricing, and I write the API integrations between Akur8 and Databricks, so that models and databases move between the two platforms without anyone exporting files by hand.",
+  "about.p2":"I found an error in one of our pricing models. Correcting it raised the conversion rate by 20% across a large volume of premiums.",
+  "about.p3":"MSc in Actuarial and Financial Sciences from Universidad Carlos III de Madrid, 8.71 out of 10, with honours for my thesis. Before the master's I spent six months at BNP Paribas CIB in Securities Services, executing equity orders across Southern European markets and reconciling client portfolios at the end of each day.",
+  "about.p4":"Outside work I run. Three half marathons so far and I am training for my first full one. That is where BeatSleep came from, an iPhone and Apple Watch app that is now on the App Store.",
+  "about.c1t":"Non-life pricing",
+  "about.c1d":"Regression models for motor and motorcycle, variable construction and automation of the process in Python.",
+  "about.c2t":"Quantitative risk",
+  "about.c2d":"VaR and TVaR at 99.5% in a partial internal model, following the Solvency II approach to regulatory capital.",
+  "about.c3t":"Machine learning",
+  "about.c3d":"Synthetic scenarios with TimeGAN and reinforcement learning applied to portfolio management.",
 
-        // Panel de Mercados Financieros - Mejorado con animación
-        let currentStockIndex = 0;
-        const stocksData = [
-            { symbol: 'AAPL', name: 'Apple Inc.', price: 178.72, change: 1.24 },
-            { symbol: 'MSFT', name: 'Microsoft Corp.', price: 407.81, change: 2.36 },
-            { symbol: 'GOOGL', name: 'Alphabet Inc.', price: 176.52, change: -0.45 },
-            { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 179.61, change: 0.87 },
-            { symbol: 'TSLA', name: 'Tesla Inc.', price: 251.52, change: -1.23 },
-            { symbol: 'NVDA', name: 'NVIDIA Corp.', price: 126.57, change: 3.42 }
-        ];
+  "path.h2":"Background",
+  "path.d1":"Apr 2026 — Present",
+  "path.t1":"Motor Pricing &amp; Actuarial Digital Business",
+  "path.p1":"Explanatory variables for the motor and motorcycle pricing models, API integrations between Akur8 and Databricks, and replacing manual Excel workflows with Python scripts that consolidate and validate high-volume pricing files.",
+  "path.d2":"Sep 2024 — Jun 2026",
+  "path.t2":"MSc in Actuarial and Financial Sciences",
+  "path.p2":"8.71 out of 10. Honours for the master's thesis. Non-life pricing, actuarial statistics, stochastic processes, time series and multivariate data analysis.",
+  "path.d3":"Mar 2024 — Aug 2024",
+  "path.t3":"Securities Services Operations",
+  "path.p3":"Execution of equity sell orders across Southern European markets, daily reconciliation of client portfolios, dividend campaigns and settlement checks on every trade.",
+  "path.d4":"Sep 2020 — Jun 2024",
+  "path.t4":"BSc in Financial and Actuarial Economics",
+  "path.p4":"8.3 out of 10. Class representative and six top-marks distinctions.",
 
-        let previousPrice = 0;
+  "proj.h2":"Projects",
+  "proj.1t":"Synthetic scenarios for the IBEX 35","proj.1b":"Master's thesis",
+  "proj.1d":"I generated market paths that never happened with a TimeGAN and trained a PPO agent inside them to manage a portfolio. The point was to train it on markets that did not exist and see whether the methodology added value. Graded with honours.",
+  "proj.2t":"Partial internal model","proj.2b":"Solvency II",
+  "proj.2d":"An actuarial model over a book of policyholders computing the Best Estimate, the economic capital and the VaR and TVaR at 99.5% for each risk and for the aggregate.",
+  "proj.3t":"BeatSleep","proj.3b":"App Store",
+  "proj.3d":"An iPhone and Apple Watch app that lowers your heart rate while you sleep. The Watch reads your pulse, vibrates a little below it, and your heart tends to follow. I wrote all of it: the iPhone app, the Watch app, the widgets, the complications and the scripts that publish each release. It is on the App Store in seven languages.",
+  "proj.3l":"View on the App Store",
+  "tag.stress":"Stress testing",
 
-        function showStockData() {
-            const stockCard = document.getElementById('stock-card');
-            if (!stockCard) return;
-            const stock = stocksData[currentStockIndex];
-            
-            const changeClass = stock.change >= 0 ? 'change-positive' : 'change-negative';
-            const changeSign = stock.change >= 0 ? '+' : '';
-            const priceClass = stock.price > previousPrice ? 'price-up' : (stock.price < previousPrice ? 'price-down' : '');
-            
-            stockCard.innerHTML = `
-                <div class="market-symbol">${stock.symbol}</div>
-                <div class="market-name">${stock.name}</div>
-                <div class="market-price ${priceClass}">$${stock.price.toFixed(2)}</div>
-                <div class="market-change ${changeClass}">${changeSign}${stock.change}%</div>
-            `;
-            
-            // Guardar el precio actual para la próxima comparación
-            previousPrice = stock.price;
-            
-            // Animar la entrada
-            setTimeout(() => {
-                stockCard.classList.add('visible');
-            }, 50);
-            
-            // Avanzar al siguiente índice
-            currentStockIndex = (currentStockIndex + 1) % stocksData.length;
-            
-            // Programar siguiente actualización
-            setTimeout(() => {
-                stockCard.classList.remove('visible');
-                setTimeout(showStockData, 500);
-            }, 4500);
-        }
+  "sim.h2":"Value at Risk and Expected Shortfall",
+  "sim.intro":"Move the parameters and watch the tail of the distribution shift. It is the same parametric calculation that sits behind regulatory capital, reduced to its simplest form.",
+  "sim.inv":"Investment","sim.vol":"Annual volatility","sim.hor":"Horizon","sim.conf":"Confidence",
+  "sim.varD":"Loss exceeded only with probability 1 − α",
+  "sim.esD":"Average loss conditional on breaching the VaR",
+  "sim.shockK":"3σ shock","sim.shockD":"Adverse move of three standard deviations",
+  "sim.note":"Assumption: zero-mean normal returns, volatility scaled by the square root of time over 252 trading days. A real model would use heavier tails, but the intuition about the tail is the same.",
 
-        // Inicializar componentes cuando el DOM esté listo
-        document.addEventListener('DOMContentLoaded', () => {
-            createStockTicker();
-            setupRiskSimulator();
-            showStockData();
-        });
-    </script>
+  "aw.h2":"Awards","aw.sub":"Seven top-marks distinctions",
+  "aw.1":"Master's thesis","aw.2":"Insurance Entities Accounting","aw.3":"External Internships",
+  "aw.4":"Commercial Management","aw.5":"Corporate Finance","aw.6":"Introduction to Statistics","aw.7":"Introduction to Law",
+  "cert.h2":"Licences and certifications",
+
+  "ct.h2":"Let's talk",
+  "ct.p":"Open to pricing, risk and quantitative roles. Reach me wherever is easiest for you.",
+  "ct.mail":"Email","ct.tel":"Phone",
+  "foot.made":"Designed and written by me"
+};
+
+const ES = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.innerHTML; });
+
+const langBtn = document.getElementById('langBtn');
+let lang;
+try { lang = localStorage.getItem('lang'); } catch(e){}
+if (!lang) lang = (navigator.language || 'es').slice(0,2).toLowerCase();
+if (lang !== 'en') lang = 'es';
+
+function applyLang(l){
+  lang = l;
+  const dict = l === 'en' ? EN : ES;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = dict[el.dataset.i18n];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.documentElement.lang = l;
+  document.title = l === 'en' ? 'Javier Torres Rubio | Actuary' : 'Javier Torres Rubio | Actuario';
+  langBtn.textContent = l === 'en' ? 'ES' : 'EN';
+  try { localStorage.setItem('lang', l); } catch(e){}
+  render();
+}
+langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en'));
+
+/* ═══════════ menu ═══════════ */
+const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  burger.innerHTML = '<i class="fas fa-bars"></i>';
+}));
+
+/* ═══════════ scrollspy + reveal ═══════════ */
+const links = [...nav.querySelectorAll('a')];
+const secs  = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = secs.indexOf(e.target);
+  links.forEach((l,j) => l.classList.toggle('active', i === j));
+}), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => spy.observe(s));
+
+const brand = document.querySelector('.brand');
+new IntersectionObserver(
+  ([e]) => brand.classList.toggle('show', !e.isIntersecting),
+  { rootMargin: '-72px 0px 0px 0px' }
+).observe(document.getElementById('inicio'));
+
+const rev = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }
+}), { threshold: 0.05 });
+document.querySelectorAll('.rv').forEach(el => rev.observe(el));
+
+/* ═══════════ VaR / TVaR ═══════════ */
+/* Inverse standard normal CDF, Acklam's rational approximation. */
+function probit(p){
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425, ph=1-pl; let q,r;
+  if (p<pl){ q=Math.sqrt(-2*Math.log(p));
+    return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if (p<=ph){ q=p-0.5; r=q*q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  q=Math.sqrt(-2*Math.log(1-p));
+  return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+}
+const npdf = z => Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+
+const el = id => document.getElementById(id);
+const cv = el('dist'), ctx = cv.getContext('2d');
+const loc = () => lang === 'en' ? 'en-GB' : 'es-ES';
+const money = v => new Intl.NumberFormat(loc(), {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+const num = (v,d) => new Intl.NumberFormat(loc(), {minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+
+function render(){
+  const S = +el('inv').value, volA = +el('vol').value/100,
+        T = +el('hor').value, alpha = +el('conf').value/100;
+
+  const sigma = volA * Math.sqrt(T/252);
+  const z     = probit(alpha);
+  const VaR   = S * sigma * z;
+  const TVaR  = S * sigma * npdf(z)/(1-alpha);
+  const shock = S * sigma * 3;
+
+  el('invV').textContent  = money(S);
+  el('volV').textContent  = num(volA*100,0) + '%';
+  el('horV').textContent  = T + ' d';
+  el('confV').textContent = num(alpha*100,1) + '%';
+  el('varV').textContent  = money(VaR);
+  el('esV').textContent   = money(TVaR);
+  el('ssV').textContent   = money(shock);
+
+  draw(sigma*S, VaR, TVaR);
+}
+
+function draw(sd, VaR, TVaR){
+  const cs = getComputedStyle(document.documentElement);
+  const line = cs.getPropertyValue('--line').trim();
+  const ink3 = cs.getPropertyValue('--ink-3').trim();
+  const ink  = cs.getPropertyValue('--ink').trim();
+  const acc  = cs.getPropertyValue('--accent').trim();
+
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (!W) return;
+  cv.width = W*dpr; cv.height = H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  const pad = 18, base = H - 30, span = 4.2;
+  const xOf = v => W/2 + (v/(span*sd)) * (W/2 - pad);
+  const yOf = z => base - npdf(z)/npdf(0) * (base - pad - 16);
+
+  ctx.beginPath(); ctx.moveTo(xOf(-VaR), base);
+  for (let z=-VaR/sd; z>=-span; z-=0.02) ctx.lineTo(xOf(z*sd), yOf(z));
+  ctx.lineTo(xOf(-span*sd), base); ctx.closePath();
+  ctx.fillStyle = acc; ctx.globalAlpha = .16; ctx.fill(); ctx.globalAlpha = 1;
+
+  ctx.beginPath();
+  for (let z=-span; z<=span; z+=0.02){
+    const x = xOf(z*sd), y = yOf(z);
+    z === -span ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle = acc; ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.stroke();
+
+  ctx.beginPath(); ctx.moveTo(pad,base); ctx.lineTo(W-pad,base);
+  ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.stroke();
+
+  const mark = (v,label,dashed,ty) => {
+    const x = xOf(-v);
+    if (x < pad) return;
+    ctx.save();
+    ctx.setLineDash(dashed ? [3,4] : []);
+    ctx.beginPath(); ctx.moveTo(x,base); ctx.lineTo(x,ty+5);
+    ctx.strokeStyle = dashed ? ink3 : ink; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = dashed ? ink3 : ink;
+    ctx.font = '600 11px Inter,system-ui,sans-serif';
+    ctx.textAlign = x < 58 ? 'left' : 'center';
+    ctx.fillText(label, x, ty);
+  };
+  mark(TVaR,'TVaR',true,pad);
+  mark(VaR,'VaR',false,pad+17);
+
+  ctx.fillStyle = ink3;
+  ctx.font = '11px Inter,system-ui,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(lang === 'en' ? 'loss' : 'pérdida', W*0.15, base+19);
+  ctx.fillText(lang === 'en' ? 'gain' : 'ganancia', W*0.85, base+19);
+}
+
+['inv','vol','hor','conf'].forEach(id => el(id).addEventListener('input', render));
+addEventListener('resize', render);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+/* boot */
+applyLang(lang);
+</script>
 </body>
 </html>
