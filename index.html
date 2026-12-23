@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Javier Torres Rubio | Actuario</title>
-<meta name="description" content="Junior Pricing Developer en Munich Re Specialty. Actuario. Tarificación no vida, riesgo cuantitativo y machine learning. MSc en Ciencias Actuariales y Financieras, UC3M.">
+<title>Javier Torres Rubio | Actuary</title>
+<meta name="description" content="Junior Pricing Developer at Munich Re Specialty. Actuary. Non-life pricing, quantitative risk and machine learning. MSc in Actuarial and Financial Sciences, UC3M.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,7 +28,6 @@ header{position:sticky;top:0;z-index:100;background:var(--deep);color:#fff}
 .navlinks a.active{box-shadow:inset 0 -3px 0 var(--hi)}
 .tools{display:flex;gap:8px}
 .iconbtn{font:600 .86rem/1 inherit;font-family:inherit;background:none;border:1.5px solid #7d919c;color:#fff;height:44px;min-width:48px;border-radius:999px;cursor:pointer;display:grid;place-items:center}
-.iconbtn:hover{background:#fff;color:var(--deep)}
 .burger{display:none}
 section{padding:clamp(64px,8vw,112px) 0}
 h1{font-weight:800;font-size:clamp(2.9rem,6.3vw,5.6rem);line-height:.98;letter-spacing:-.045em}
@@ -45,9 +44,7 @@ p{color:var(--ink-2)}
 .hero-sub{font-size:1.16rem;color:#cdd7db;max-width:44ch;margin-top:26px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .btn,.cbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid #7d919c;color:#fff;transition:background .2s,color .2s}
-.btn:hover,.cbtn:hover{background:#fff;color:var(--deep);border-color:#fff}
 .btn.primary{background:var(--hi);border-color:var(--hi);color:var(--ink)}
-.btn.primary:hover{background:#fff;border-color:#fff}
 .hero-art{align-self:stretch;position:relative;margin-right:calc(-1*max(clamp(20px,4vw,48px),(100vw - 1240px)/2 + 48px));min-height:300px}
 .hero-art canvas{position:absolute;inset:0;width:100%;height:100%}
 .again{position:absolute;left:0;bottom:22px;background:var(--deep);border:0;color:#cdd7db;font:500 .88rem/1.3 inherit;font-family:inherit;padding:12px 14px 12px 0;cursor:pointer;text-align:left}
@@ -116,6 +113,8 @@ p{color:var(--ink-2)}
 footer{background:var(--deep);color:#c3ced3;font-size:.92rem;padding-bottom:36px}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* motion: only when the script adds .anim, so without it everything is simply visible */
+header::before{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--deep),rgba(23,38,47,0));opacity:0;transition:opacity .2s;pointer-events:none}
+header.over::before{opacity:1}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hi);transform:scaleX(var(--s,0));transform-origin:left}
 .tl{position:relative;padding-left:38px}
 .tl::before,.tl::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;border-radius:2px;background:#cfd6d8}
@@ -138,7 +137,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .anim .live .ring{animation:pulse 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}
 @keyframes pulse{50%{transform:scale(1.07)}}
 @media print{.anim .r{opacity:1;transform:none}}
-@media (hover:hover){.btn i{transition:transform .25s}.btn:hover .fa-arrow-down{transform:translateY(3px)}}
+@media (hover:hover){
+.iconbtn:hover{background:#fff;color:var(--deep)}
+.btn:hover,.cbtn:hover{background:#fff;color:var(--deep);border-color:#fff}
+.btn.primary:hover{background:#fff;border-color:#fff}
+.btn i{transition:transform .25s}.btn:hover .fa-arrow-down{transform:translateY(3px)}}
 @media (pointer:coarse){.ctrl input{height:44px}.sim-controls{gap:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (max-width:960px){
@@ -168,15 +171,15 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
   <div class="wrap navbar">
     <a href="#inicio" class="brand">Javier Torres Rubio</a>
     <nav class="navlinks" id="nav">
-      <a href="#sobre" data-i18n="nav.about">Sobre mí</a>
-      <a href="#trayectoria" data-i18n="nav.path">Trayectoria</a>
-      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
-      <a href="#riesgo" data-i18n="nav.sim">Simulador</a>
-      <a href="#reconocimientos" data-i18n="nav.awards">Reconocimientos</a>
-      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      <a href="#sobre" data-i18n="nav.about">About</a>
+      <a href="#trayectoria" data-i18n="nav.path">Background</a>
+      <a href="#proyectos" data-i18n="nav.projects">Projects</a>
+      <a href="#riesgo" data-i18n="nav.sim">Simulator</a>
+      <a href="#reconocimientos" data-i18n="nav.awards">Awards</a>
+      <a href="#contacto" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="tools">
-      <button class="iconbtn" id="langBtn" aria-label="Language">EN</button>
+      <button class="iconbtn" id="langBtn" aria-label="Language">ES</button>
       <button class="iconbtn burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
     </div>
   </div>
@@ -187,49 +190,49 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <!-- ══ HERO ══ -->
 <section id="inicio">
   <div class="wrap"><div class="hero-txt">
-    <div class="kicker" data-i18n="hero.role">Junior Pricing Developer en Munich Re Specialty</div>
+    <div class="kicker" data-i18n="hero.role">Junior Pricing Developer at Munich Re Specialty</div>
     <h1>Javier Torres Rubio</h1>
-    <p class="hero-sub" data-i18n="hero.sub">Actuario por la UC3M y miembro del Instituto de Actuarios de España. Antes estuve en Digital &amp; Actuarial Pricing en AXA y en Securities Services en BNP Paribas CIB.</p>
+    <p class="hero-sub" data-i18n="hero.sub">Actuary trained at UC3M and member of the Instituto de Actuarios de España. Before that I was in Digital &amp; Actuarial Pricing at AXA and in Securities Services at BNP Paribas CIB.</p>
 
     <div class="hero-cta">
-      <a class="btn primary" href="#proyectos"><span data-i18n="hero.cta1">Ver proyectos</span><i class="fas fa-arrow-down"></i></a>
+      <a class="btn primary" href="#proyectos"><span data-i18n="hero.cta1">See projects</span><i class="fas fa-arrow-down"></i></a>
       <a class="btn" href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
     </div></div>
     <div class="hero-art"><canvas id="paths" aria-hidden="true"></canvas>
-      <button class="again" id="again"><i class="fas fa-rotate-right"></i><span data-i18n="hero.again">Mercados simulados que nunca ocurrieron. Generar otros</span></button></div>
+      <button class="again" id="again"><i class="fas fa-rotate-right"></i><span data-i18n="hero.again">Simulated markets that never happened. Generate new ones</span></button></div>
   </div>
 </section>
 <div class="figband"><div class="wrap figs">
-  <div class="fig"><div class="n" data-i18n="fig.0n">1.º</div><div class="l" data-i18n="fig.0">Premios TFM Santalucía</div></div>
-  <div class="fig"><div class="n" data-i18n="fig.1n">8,71</div><div class="l" data-i18n="fig.1">Máster, UC3M</div></div>
-  <div class="fig"><div class="n">7</div><div class="l" data-i18n="fig.3">Matrículas de honor</div></div>
+  <div class="fig"><div class="n" data-i18n="fig.0n">1st</div><div class="l" data-i18n="fig.0">Santalucía Thesis Awards</div></div>
+  <div class="fig"><div class="n" data-i18n="fig.1n">8.71</div><div class="l" data-i18n="fig.1">MSc, UC3M</div></div>
+  <div class="fig"><div class="n">7</div><div class="l" data-i18n="fig.3">Top-marks distinctions</div></div>
 </div></div>
 
 <!-- ══ SOBRE MÍ ══ -->
 <section id="sobre">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="about.h2">Sobre mí</h2>
+      <h2 data-i18n="about.h2">About</h2>
     </div>
     <div class="about-grid">
       <div class="prose">
-        <p data-i18n="about.p1">Trabajo como Junior Pricing Developer en Munich Re Specialty Global Markets.</p>
-        <p data-i18n="about.p2">Antes pasé nueve meses en el equipo de Digital &amp; Actuarial Pricing de AXA. Construí en Python las variables explicativas que alimentan los modelos de tarificación y escribí las integraciones por API entre Akur8 y Databricks, para que modelos y bases de datos pasen de una plataforma a otra sin que nadie exporte ficheros a mano. También encontré un error en uno de los modelos: corregirlo subió la tasa de conversión un 20% sobre un volumen alto de primas.</p>
-        <p data-i18n="about.p3">Máster en Ciencias Actuariales y Financieras por la Universidad Carlos III de Madrid, 8,71 sobre 10, con matrícula de honor en el TFM y primer premio en los Premios TFM Santalucía 2025-2026. Antes del máster pasé seis meses en BNP Paribas CIB, en Securities Services, ejecutando órdenes de renta variable en mercados del sur de Europa y conciliando las carteras de los clientes al cierre de cada día.</p>
-        <p data-i18n="about.p4">Fuera del trabajo me gusta salir a correr. He corrido tres medias maratones y estoy preparándome para mi primera maratón completa. De ahí salió BeatSleep, una app para iPhone y Apple Watch que trata de mejorar el sueño de la gente y que ya está publicada en la App Store.</p>
+        <p data-i18n="about.p1">I work as a Junior Pricing Developer at Munich Re Specialty Global Markets.</p>
+        <p data-i18n="about.p2">Before this I spent nine months in AXA's Digital &amp; Actuarial Pricing team. I built in Python the explanatory variables that feed the pricing models and wrote the API integrations between Akur8 and Databricks, so that models and databases move between the two platforms without anyone exporting files by hand. I also found an error in one of the models: correcting it raised the conversion rate by 20% across a large volume of premiums.</p>
+        <p data-i18n="about.p3">MSc in Actuarial and Financial Sciences from Universidad Carlos III de Madrid, 8.71 out of 10, with honours for my thesis, which also won First Prize at the Santalucía Master's Thesis Awards 2025–2026. Before the master's I spent six months at BNP Paribas CIB in Securities Services, executing equity orders across Southern European markets and reconciling client portfolios at the end of each day.</p>
+        <p data-i18n="about.p4">Outside work I enjoy running. I have run three half marathons and I am training for my first full one. That is where BeatSleep came from, an iPhone and Apple Watch app that aims to improve people's sleep and is now on the App Store.</p>
       </div>
       <div class="pillars">
         <div class="pillar">
-          <h3><i class="fas fa-chart-line"></i><span data-i18n="about.c1t">Tarificación no vida</span></h3>
-          <p data-i18n="about.c1d">Modelos de regresión, construcción de variables y automatización del proceso en Python.</p>
+          <h3><i class="fas fa-chart-line"></i><span data-i18n="about.c1t">Non-life pricing</span></h3>
+          <p data-i18n="about.c1d">Regression models, variable construction and automation of the process in Python.</p>
         </div>
         <div class="pillar">
-          <h3><i class="fas fa-shield-halved"></i><span data-i18n="about.c2t">Riesgo cuantitativo</span></h3>
-          <p data-i18n="about.c2d">VaR y TVaR al 99,5% en un modelo interno parcial, siguiendo el enfoque de capital regulatorio de Solvencia II.</p>
+          <h3><i class="fas fa-shield-halved"></i><span data-i18n="about.c2t">Quantitative risk</span></h3>
+          <p data-i18n="about.c2d">VaR and TVaR at 99.5% in a partial internal model, following the Solvency II approach to regulatory capital.</p>
         </div>
         <div class="pillar">
           <h3><i class="fas fa-diagram-project"></i><span data-i18n="about.c3t">Machine learning</span></h3>
-          <p data-i18n="about.c3d">Escenarios sintéticos con TimeGAN y aprendizaje por refuerzo aplicado a la gestión de carteras.</p>
+          <p data-i18n="about.c3d">Synthetic scenarios with TimeGAN and reinforcement learning applied to portfolio management.</p>
         </div>
       </div>
     </div>
@@ -240,46 +243,46 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <section id="trayectoria">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="path.h2">Trayectoria</h2>
+      <h2 data-i18n="path.h2">Background</h2>
     </div>
     <div class="tl">
       <div class="tl-item">
-        <div class="tl-date" data-i18n="path.d0">Ene 2027 — Actualidad</div>
+        <div class="tl-date" data-i18n="path.d0">Jan 2027 — Present</div>
         <div class="tl-body">
           <h3>Junior Pricing Developer</h3>
           <div class="tl-org">Munich Re Specialty Global Markets</div>
         </div>
       </div>
       <div class="tl-item">
-        <div class="tl-date" data-i18n="path.d1">Abr 2026 — Dic 2026</div>
+        <div class="tl-date" data-i18n="path.d1">Apr 2026 — Dec 2026</div>
         <div class="tl-body">
           <h3 data-i18n="path.t1">Digital &amp; Actuarial Pricing</h3>
           <div class="tl-org">AXA</div>
-          <p data-i18n="path.p1">Variables explicativas para los modelos de tarificación de coche y moto, integraciones por API entre Akur8 y Databricks, y sustitución de flujos manuales de Excel por scripts de Python que consolidan y validan ficheros de tarificación de gran volumen.</p>
+          <p data-i18n="path.p1">Explanatory variables for the motor and motorcycle pricing models, API integrations between Akur8 and Databricks, and replacing manual Excel workflows with Python scripts that consolidate and validate high-volume pricing files.</p>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-date" data-i18n="path.d2">Sep 2024 — Jun 2026</div>
         <div class="tl-body">
-          <h3 data-i18n="path.t2">Máster en Ciencias Actuariales y Financieras</h3>
+          <h3 data-i18n="path.t2">MSc in Actuarial and Financial Sciences</h3>
           <div class="tl-org">Universidad Carlos III de Madrid</div>
-          <p data-i18n="path.p2">8,71 sobre 10. Matrícula de honor en el TFM. Tarificación no vida, estadística actuarial, procesos estocásticos, series temporales y análisis multivariante.</p>
+          <p data-i18n="path.p2">8.71 out of 10. Honours for the master's thesis. Non-life pricing, actuarial statistics, stochastic processes, time series and multivariate data analysis.</p>
         </div>
       </div>
       <div class="tl-item">
-        <div class="tl-date" data-i18n="path.d3">Mar 2024 — Ago 2024</div>
+        <div class="tl-date" data-i18n="path.d3">Mar 2024 — Aug 2024</div>
         <div class="tl-body">
           <h3 data-i18n="path.t3">Securities Services Operations</h3>
           <div class="tl-org">BNP Paribas CIB</div>
-          <p data-i18n="path.p3">Ejecución de órdenes de venta de renta variable en mercados del sur de Europa, conciliación diaria de las carteras de clientes, campañas de dividendos y control de la liquidación de cada operación.</p>
+          <p data-i18n="path.p3">Execution of equity sell orders across Southern European markets, daily reconciliation of client portfolios, dividend campaigns and settlement checks on every trade.</p>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-date" data-i18n="path.d4">Sep 2020 — Jun 2024</div>
         <div class="tl-body">
-          <h3 data-i18n="path.t4">Grado en Economía Financiera y Actuarial</h3>
+          <h3 data-i18n="path.t4">BSc in Financial and Actuarial Economics</h3>
           <div class="tl-org">Universidad Rey Juan Carlos</div>
-          <p data-i18n="path.p4">8,3 sobre 10. Delegado de curso y seis matrículas de honor.</p>
+          <p data-i18n="path.p4">8.3 out of 10. Class representative and six top-marks distinctions.</p>
         </div>
       </div>
     </div>
@@ -290,7 +293,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <section id="proyectos">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="proj.h2">Proyectos</h2>
+      <h2 data-i18n="proj.h2">Projects</h2>
     </div>
     <div class="projects">
 
@@ -298,10 +301,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
         <div class="art" style="background:#17262f"><canvas id="thesis" aria-hidden="true"></canvas></div>
         <div>
           <div class="proj-head">
-            <h3 data-i18n="proj.1t">Escenarios sintéticos para el IBEX 35</h3>
-            <span class="badge" data-i18n="proj.1b">Trabajo Fin de Máster</span>
+            <h3 data-i18n="proj.1t">Synthetic scenarios for the IBEX 35</h3>
+            <span class="badge" data-i18n="proj.1b">Master's thesis</span>
           </div>
-          <p data-i18n="proj.1d">Generé caminos de mercado que nunca ocurrieron con una TimeGAN y entrené dentro de ellos un agente PPO para gestionar una cartera. La idea era entrenarlo sobre mercados que no existieron y ver si aportaba valor esta metodología. Matrícula de honor y primer premio en los Premios TFM Santalucía 2025-2026.</p>
+          <p data-i18n="proj.1d">I generated market paths that never happened with a TimeGAN and trained a PPO agent inside them to manage a portfolio. The point was to train it on markets that did not exist and see whether the methodology added value. Graded with honours and awarded First Prize at the Santalucía Master's Thesis Awards 2025–2026.</p>
         </div>
         <div class="proj-side">
           <div class="tags"><span class="tag">Python</span><span class="tag">TimeGAN</span><span class="tag">PPO</span><span class="tag">PyTorch</span></div>
@@ -312,10 +315,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
         <div class="art" style="background:#17262f"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><polygon class="bell" points="0,400 0,327.0 4,326.4 8,325.7 12,325.0 16,324.1 20,323.1 24,321.9 28,320.6 32,319.1 36,317.4 40,315.6 44,313.4 48,311.1 52,308.5 56,305.6 60,302.4 64,298.9 68,295.0 72,290.9 76,286.4 80,281.5 84,276.3 88,270.8 92,264.8 96,258.6 100,252.0 104,245.1 108,237.9 112,230.4 116,222.8 120,214.9 124,206.8 128,198.7 132,190.5 136,182.3 140,174.2 144,166.1 148,158.3 152,150.7 156,143.4 160,136.5 164,130.1 168,124.1 172,118.7 176,113.9 180,109.7 184,106.3 188,103.6 192,101.6 196,100.4 200,100.0 204,100.4 208,101.6 212,103.6 216,106.3 220,109.7 224,113.9 228,118.7 232,124.1 236,130.1 240,136.5 244,143.4 248,150.7 252,158.3 256,166.1 260,174.2 264,182.3 268,190.5 272,198.7 276,206.8 280,214.9 284,222.8 288,230.4 292,237.9 296,245.1 300,252.0 304,258.6 308,264.8 312,270.8 316,276.3 320,281.5 324,286.4 328,290.9 332,295.0 336,298.9 340,302.4 344,305.6 348,308.5 352,311.1 356,313.4 360,315.6 364,317.4 368,319.1 372,320.6 376,321.9 380,323.1 384,324.1 388,325.0 392,325.7 396,326.4 400,327.0 400,400" fill="#3d5563"/><polygon class="bell" points="0,400 0,327.0 4,326.4 8,325.7 12,325.0 16,324.1 20,323.1 24,321.9 28,320.6 32,319.1 36,317.4 40,315.6 44,313.4 48,311.1 52,308.5 56,305.6 60,302.4 64,298.9 68,295.0 72,290.9 76,286.4 80,281.5 84,276.3 88,270.8 92,264.8 96,258.6 100,252.0 104,245.1 108,237.9 112,230.4 116,222.8 120,214.9 124,206.8 128,198.7 128,400" fill="#dcc9a0"/><path class="cut" d="M128 400V90" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><span class="cut" style="position:absolute;left:32%;top:22.5%;transform:translate(-100%,0);padding-right:12px;color:#fff;font-weight:700">VaR</span></div>
         <div>
           <div class="proj-head">
-            <h3 data-i18n="proj.2t">Modelo interno parcial</h3>
-            <span class="badge" data-i18n="proj.2b">Solvencia II</span>
+            <h3 data-i18n="proj.2t">Partial internal model</h3>
+            <span class="badge" data-i18n="proj.2b">Solvency II</span>
           </div>
-          <p data-i18n="proj.2d">Modelo actuarial sobre una cartera de asegurados que calcula el Best Estimate, el capital económico y el VaR y TVaR al 99,5% de cada riesgo y del agregado.</p>
+          <p data-i18n="proj.2d">An actuarial model over a book of policyholders computing the Best Estimate, the economic capital and the VaR and TVaR at 99.5% for each risk and for the aggregate.</p>
         </div>
         <div class="proj-side">
           <div class="tags"><span class="tag">R</span><span class="tag">VaR</span><span class="tag">TVaR</span><span class="tag" data-i18n="tag.stress">Stress testing</span></div>
@@ -331,25 +334,25 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <section id="riesgo">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="sim.h2">Value at Risk y Expected Shortfall</h2>
+      <h2 data-i18n="sim.h2">Value at Risk and Expected Shortfall</h2>
     </div>
-    <p class="prose" style="margin-bottom:34px" data-i18n="sim.intro">Mueve los parámetros y mira cómo se desplaza la cola de la distribución. Es el mismo cálculo paramétrico que hay detrás del capital regulatorio, reducido a su forma más simple.</p>
+    <p class="prose" style="margin-bottom:34px" data-i18n="sim.intro">Move the parameters and watch the tail of the distribution shift. It is the same parametric calculation that sits behind regulatory capital, reduced to its simplest form.</p>
     <div class="sim">
       <div class="sim-controls">
         <div class="ctrl">
-          <label for="inv"><span data-i18n="sim.inv">Inversión</span><b id="invV">100.000 €</b></label>
+          <label for="inv"><span data-i18n="sim.inv">Investment</span><b id="invV">100.000 €</b></label>
           <input type="range" id="inv" min="10000" max="1000000" step="10000" value="100000">
         </div>
         <div class="ctrl">
-          <label for="vol"><span data-i18n="sim.vol">Volatilidad anual</span><b id="volV">20%</b></label>
+          <label for="vol"><span data-i18n="sim.vol">Annual volatility</span><b id="volV">20%</b></label>
           <input type="range" id="vol" min="1" max="60" step="1" value="20">
         </div>
         <div class="ctrl">
-          <label for="hor"><span data-i18n="sim.hor">Horizonte</span><b id="horV">10 d</b></label>
+          <label for="hor"><span data-i18n="sim.hor">Horizon</span><b id="horV">10 d</b></label>
           <input type="range" id="hor" min="1" max="252" step="1" value="10">
         </div>
         <div class="ctrl">
-          <label for="conf"><span data-i18n="sim.conf">Confianza</span><b id="confV">99,5%</b></label>
+          <label for="conf"><span data-i18n="sim.conf">Confidence</span><b id="confV">99,5%</b></label>
           <input type="range" id="conf" min="90" max="99.9" step="0.1" value="99.5">
         </div>
       </div>
@@ -357,19 +360,19 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
         <div class="sim-out">
           <div class="metric">
             <div class="k">VaR</div><div class="v" id="varV">—</div>
-            <div class="d" data-i18n="sim.varD">Pérdida que solo se supera con probabilidad 1 − α</div>
+            <div class="d" data-i18n="sim.varD">Loss exceeded only with probability 1 − α</div>
           </div>
           <div class="metric">
             <div class="k">TVaR</div><div class="v" id="esV">—</div>
-            <div class="d" data-i18n="sim.esD">Pérdida media condicionada a superar el VaR</div>
+            <div class="d" data-i18n="sim.esD">Average loss conditional on breaching the VaR</div>
           </div>
           <div class="metric">
-            <div class="k" data-i18n="sim.shockK">Shock 3σ</div><div class="v" id="ssV">—</div>
-            <div class="d" data-i18n="sim.shockD">Movimiento adverso de tres desviaciones típicas</div>
+            <div class="k" data-i18n="sim.shockK">3σ shock</div><div class="v" id="ssV">—</div>
+            <div class="d" data-i18n="sim.shockD">Adverse move of three standard deviations</div>
           </div>
         </div>
-        <canvas id="dist" width="1000" height="400" aria-label="Distribución de pérdidas y ganancias"></canvas>
-        <p class="sim-note" data-i18n="sim.note">Supuesto: rendimientos normales de media cero, volatilidad escalada por la raíz del tiempo sobre 252 días hábiles. Un modelo real usaría colas más pesadas, pero la intuición de la cola es la misma.</p>
+        <canvas id="dist" width="1000" height="400" aria-label="Profit and loss distribution"></canvas>
+        <p class="sim-note" data-i18n="sim.note">Assumption: zero-mean normal returns, volatility scaled by the square root of time over 252 trading days. A real model would use heavier tails, but the intuition about the tail is the same.</p>
       </div>
     </div>
   </div>
@@ -379,26 +382,26 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <section id="reconocimientos">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="aw.h2">Reconocimientos</h2>
+      <h2 data-i18n="aw.h2">Awards</h2>
     </div>
     <div class="two-col">
       <div>
-        <h3 style="margin-bottom:14px" data-i18n="aw.sub">Premio y matrículas de honor</h3>
+        <h3 style="margin-bottom:14px" data-i18n="aw.sub">Prize and top-marks distinctions</h3>
         <div class="rows">
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.0">Primer premio, Premios TFM</span><span class="o">Santalucía</span><span class="m">2026</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.1">Trabajo Fin de Máster</span><span class="o">UC3M</span><span class="m">2026</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.2">Contabilidad de Entidades de Seguros</span><span class="o">UC3M</span><span class="m">2025</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.3">Prácticas Externas</span><span class="o">URJC</span><span class="m">2024</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.4">Dirección de Ventas</span><span class="o">URJC</span><span class="m">2023</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.5">Finanzas Corporativas</span><span class="o">URJC</span><span class="m">2023</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.6">Introducción a la Estadística</span><span class="o">URJC</span><span class="m">2022</span></div>
-          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.7">Introducción al Derecho</span><span class="o">URJC</span><span class="m">2021</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.0">First Prize, Master's Thesis Awards</span><span class="o">Santalucía</span><span class="m">2026</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.1">Master's thesis</span><span class="o">UC3M</span><span class="m">2026</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.2">Insurance Entities Accounting</span><span class="o">UC3M</span><span class="m">2025</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.3">External Internships</span><span class="o">URJC</span><span class="m">2024</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.4">Commercial Management</span><span class="o">URJC</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.5">Corporate Finance</span><span class="o">URJC</span><span class="m">2023</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.6">Introduction to Statistics</span><span class="o">URJC</span><span class="m">2022</span></div>
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.7">Introduction to Law</span><span class="o">URJC</span><span class="m">2021</span></div>
         </div>
       </div>
       <div>
-        <h3 style="margin-bottom:14px" data-i18n="cert.h2">Licencias y certificaciones</h3>
+        <h3 style="margin-bottom:14px" data-i18n="cert.h2">Licences and certifications</h3>
         <div class="rows">
-          <div class="row"><span class="dot blue"></span><span class="t" data-i18n="cert.0">Actuario colegiado</span><span class="o">IAE</span><span class="m">2026</span></div>
+          <div class="row"><span class="dot blue"></span><span class="t" data-i18n="cert.0">Member, Instituto de Actuarios de España</span><span class="o">IAE</span><span class="m">2026</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">Global Private Bank Job Simulation</span><span class="o">JPMorgan</span><span class="m">2023</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">SAS Programming 1: Essentials</span><span class="o">SAS</span><span class="m">2023</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">SAS Programming for R Users</span><span class="o">SAS</span><span class="m">2023</span></div>
@@ -413,7 +416,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <section id="beatsleep" style="padding-top:0">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="own.h2">Proyecto personal</h2>
+      <h2 data-i18n="own.h2">Personal project</h2>
     </div>
     <div class="projects">
       <article class="proj">
@@ -423,11 +426,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
             <h3 data-i18n="proj.3t">BeatSleep</h3>
             <span class="badge" data-i18n="proj.3b">App Store</span>
           </div>
-          <p data-i18n="proj.3d">App para iPhone y Apple Watch que baja tu frecuencia cardíaca mientras duermes. El reloj lee tu pulso, vibra un poco por debajo y el corazón tiende a seguirlo. Escribí todo: la app de iPhone, la del Watch, los widgets, las complicaciones y los scripts que publican cada versión. Está en la App Store en siete idiomas.</p>
+          <p data-i18n="proj.3d">An iPhone and Apple Watch app that lowers your heart rate while you sleep. The Watch reads your pulse, vibrates a little below it, and your heart tends to follow. I wrote all of it: the iPhone app, the Watch app, the widgets, the complications and the scripts that publish each release. It is on the App Store in seven languages.</p>
         </div>
         <div class="proj-side">
           <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">watchOS</span><span class="tag">HealthKit</span></div>
-          <a class="plink" href="https://apps.apple.com/app/id6805001777" target="_blank" rel="noopener"><i class="fab fa-app-store-ios"></i><span data-i18n="proj.3l">Ver en la App Store</span></a>
+          <a class="plink" href="https://apps.apple.com/app/id6805001777" target="_blank" rel="noopener"><i class="fab fa-app-store-ios"></i><span data-i18n="proj.3l">View on the App Store</span></a>
         </div>
       </article>
     </div>
@@ -438,14 +441,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <section id="contacto">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i18n="ct.h2">Hablemos</h2>
+      <h2 data-i18n="ct.h2">Let's talk</h2>
     </div>
-    <p class="prose" data-i18n="ct.p">Si quieres ponerte en contacto conmigo, escríbeme por donde te resulte más cómodo.</p>
+    <p class="prose" data-i18n="ct.p">If you want to get in touch, write to me wherever is easiest for you.</p>
     <div class="contact-grid">
       <a class="cbtn" href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
-      <a class="cbtn" href="mailto:javiertorresrubio9@gmail.com"><i class="fas fa-envelope"></i><span data-i18n="ct.mail">Correo</span></a>
+      <a class="cbtn" href="mailto:javiertorresrubio9@gmail.com"><i class="fas fa-envelope"></i><span data-i18n="ct.mail">Email</span></a>
       <a class="cbtn" href="https://wa.me/34654609650" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
-      <a class="cbtn" href="tel:+34654609650"><i class="fas fa-phone"></i><span data-i18n="ct.tel">Teléfono</span></a>
+      <a class="cbtn" href="tel:+34654609650"><i class="fas fa-phone"></i><span data-i18n="ct.tel">Phone</span></a>
     </div>
   </div>
 </section>
@@ -455,89 +458,103 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 <footer>
   <div class="wrap foot">
     <span>© 2027 Javier Torres Rubio</span>
-    <span data-i18n="foot.made">Diseñada y escrita por mí</span>
+    <span data-i18n="foot.made">Designed and written by me</span>
   </div>
 </footer>
 
 <script>
 /* ═══════════ i18n ═══════════ */
-const EN = {
-  "nav.about":"About","nav.path":"Background","nav.projects":"Projects","nav.sim":"Simulator",
-  "nav.awards":"Awards","nav.contact":"Contact",
-
-  "hero.role":"Junior Pricing Developer at Munich Re Specialty",
-  "hero.sub":"Actuary trained at UC3M and member of the Instituto de Actuarios de España. Before that I was in Digital &amp; Actuarial Pricing at AXA and in Securities Services at BNP Paribas CIB.",
-  "hero.again":"Simulated markets that never happened. Generate new ones",
-  "fig.0n":"1st","fig.0":"Santalucía Thesis Awards",
-  "fig.1n":"8.71",
-  "fig.1":"MSc, UC3M","fig.3":"Top-marks distinctions",
-  "hero.cta1":"See projects",
-
-  "about.h2":"About",
-  "about.p1":"I work as a Junior Pricing Developer at Munich Re Specialty Global Markets.",
-  "about.p2":"Before this I spent nine months in AXA's Digital &amp; Actuarial Pricing team. I built in Python the explanatory variables that feed the pricing models and wrote the API integrations between Akur8 and Databricks, so that models and databases move between the two platforms without anyone exporting files by hand. I also found an error in one of the models: correcting it raised the conversion rate by 20% across a large volume of premiums.",
-  "about.p3":"MSc in Actuarial and Financial Sciences from Universidad Carlos III de Madrid, 8.71 out of 10, with honours for my thesis, which also won First Prize at the Santalucía Master's Thesis Awards 2025–2026. Before the master's I spent six months at BNP Paribas CIB in Securities Services, executing equity orders across Southern European markets and reconciling client portfolios at the end of each day.",
-  "about.p4":"Outside work I enjoy running. I have run three half marathons and I am training for my first full one. That is where BeatSleep came from, an iPhone and Apple Watch app that aims to improve people's sleep and is now on the App Store.",
-  "about.c1t":"Non-life pricing",
-  "about.c1d":"Regression models, variable construction and automation of the process in Python.",
-  "about.c2t":"Quantitative risk",
-  "about.c2d":"VaR and TVaR at 99.5% in a partial internal model, following the Solvency II approach to regulatory capital.",
-  "about.c3t":"Machine learning",
-  "about.c3d":"Synthetic scenarios with TimeGAN and reinforcement learning applied to portfolio management.",
-
-  "path.h2":"Background",
-  "path.d0":"Jan 2027 — Present",
-  "path.d1":"Apr 2026 — Dec 2026",
-  "path.t1":"Digital &amp; Actuarial Pricing",
-  "path.p1":"Explanatory variables for the motor and motorcycle pricing models, API integrations between Akur8 and Databricks, and replacing manual Excel workflows with Python scripts that consolidate and validate high-volume pricing files.",
-  "path.d2":"Sep 2024 — Jun 2026",
-  "path.t2":"MSc in Actuarial and Financial Sciences",
-  "path.p2":"8.71 out of 10. Honours for the master's thesis. Non-life pricing, actuarial statistics, stochastic processes, time series and multivariate data analysis.",
-  "path.d3":"Mar 2024 — Aug 2024",
-  "path.t3":"Securities Services Operations",
-  "path.p3":"Execution of equity sell orders across Southern European markets, daily reconciliation of client portfolios, dividend campaigns and settlement checks on every trade.",
-  "path.d4":"Sep 2020 — Jun 2024",
-  "path.t4":"BSc in Financial and Actuarial Economics",
-  "path.p4":"8.3 out of 10. Class representative and six top-marks distinctions.",
-
-  "proj.h2":"Projects","own.h2":"Personal project",
-  "proj.1t":"Synthetic scenarios for the IBEX 35","proj.1b":"Master's thesis",
-  "proj.1d":"I generated market paths that never happened with a TimeGAN and trained a PPO agent inside them to manage a portfolio. The point was to train it on markets that did not exist and see whether the methodology added value. Graded with honours and awarded First Prize at the Santalucía Master's Thesis Awards 2025–2026.",
-  "proj.2t":"Partial internal model","proj.2b":"Solvency II",
-  "proj.2d":"An actuarial model over a book of policyholders computing the Best Estimate, the economic capital and the VaR and TVaR at 99.5% for each risk and for the aggregate.",
-  "tag.stress":"Stress testing",
-  "proj.3t":"BeatSleep","proj.3b":"App Store",
-  "proj.3d":"An iPhone and Apple Watch app that lowers your heart rate while you sleep. The Watch reads your pulse, vibrates a little below it, and your heart tends to follow. I wrote all of it: the iPhone app, the Watch app, the widgets, the complications and the scripts that publish each release. It is on the App Store in seven languages.",
-  "proj.3l":"View on the App Store",
-
-  "sim.h2":"Value at Risk and Expected Shortfall",
-  "sim.intro":"Move the parameters and watch the tail of the distribution shift. It is the same parametric calculation that sits behind regulatory capital, reduced to its simplest form.",
-  "sim.inv":"Investment","sim.vol":"Annual volatility","sim.hor":"Horizon","sim.conf":"Confidence",
-  "sim.varD":"Loss exceeded only with probability 1 − α",
-  "sim.esD":"Average loss conditional on breaching the VaR",
-  "sim.shockK":"3σ shock","sim.shockD":"Adverse move of three standard deviations",
-  "sim.note":"Assumption: zero-mean normal returns, volatility scaled by the square root of time over 252 trading days. A real model would use heavier tails, but the intuition about the tail is the same.",
-
-  "aw.h2":"Awards","aw.sub":"Prize and top-marks distinctions",
-  "aw.0":"First Prize, Master's Thesis Awards",
-  "aw.1":"Master's thesis","aw.2":"Insurance Entities Accounting","aw.3":"External Internships",
-  "aw.4":"Commercial Management","aw.5":"Corporate Finance","aw.6":"Introduction to Statistics","aw.7":"Introduction to Law",
-  "cert.h2":"Licences and certifications","cert.0":"Member, Instituto de Actuarios de España",
-
-  "ct.h2":"Let's talk",
-  "ct.p":"If you want to get in touch, write to me wherever is easiest for you.",
-  "ct.mail":"Email","ct.tel":"Phone",
-  "foot.made":"Designed and written by me"
+const ES = {
+  "nav.about": "Sobre mí",
+  "nav.path": "Trayectoria",
+  "nav.projects": "Proyectos",
+  "nav.sim": "Simulador",
+  "nav.awards": "Reconocimientos",
+  "nav.contact": "Contacto",
+  "hero.role": "Junior Pricing Developer en Munich Re Specialty",
+  "hero.sub": "Actuario por la UC3M y miembro del Instituto de Actuarios de España. Antes estuve en Digital &amp; Actuarial Pricing en AXA y en Securities Services en BNP Paribas CIB.",
+  "hero.cta1": "Ver proyectos",
+  "hero.again": "Mercados simulados que nunca ocurrieron. Generar otros",
+  "fig.0n": "1.º",
+  "fig.0": "Premios TFM Santalucía",
+  "fig.1n": "8,71",
+  "fig.1": "Máster, UC3M",
+  "fig.3": "Matrículas de honor",
+  "about.h2": "Sobre mí",
+  "about.p1": "Trabajo como Junior Pricing Developer en Munich Re Specialty Global Markets.",
+  "about.p2": "Antes pasé nueve meses en el equipo de Digital &amp; Actuarial Pricing de AXA. Construí en Python las variables explicativas que alimentan los modelos de tarificación y escribí las integraciones por API entre Akur8 y Databricks, para que modelos y bases de datos pasen de una plataforma a otra sin que nadie exporte ficheros a mano. También encontré un error en uno de los modelos: corregirlo subió la tasa de conversión un 20% sobre un volumen alto de primas.",
+  "about.p3": "Máster en Ciencias Actuariales y Financieras por la Universidad Carlos III de Madrid, 8,71 sobre 10, con matrícula de honor en el TFM y primer premio en los Premios TFM Santalucía 2025-2026. Antes del máster pasé seis meses en BNP Paribas CIB, en Securities Services, ejecutando órdenes de renta variable en mercados del sur de Europa y conciliando las carteras de los clientes al cierre de cada día.",
+  "about.p4": "Fuera del trabajo me gusta salir a correr. He corrido tres medias maratones y estoy preparándome para mi primera maratón completa. De ahí salió BeatSleep, una app para iPhone y Apple Watch que trata de mejorar el sueño de la gente y que ya está publicada en la App Store.",
+  "about.c1t": "Tarificación no vida",
+  "about.c1d": "Modelos de regresión, construcción de variables y automatización del proceso en Python.",
+  "about.c2t": "Riesgo cuantitativo",
+  "about.c2d": "VaR y TVaR al 99,5% en un modelo interno parcial, siguiendo el enfoque de capital regulatorio de Solvencia II.",
+  "about.c3t": "Machine learning",
+  "about.c3d": "Escenarios sintéticos con TimeGAN y aprendizaje por refuerzo aplicado a la gestión de carteras.",
+  "path.h2": "Trayectoria",
+  "path.d0": "Ene 2027 — Actualidad",
+  "path.d1": "Abr 2026 — Dic 2026",
+  "path.t1": "Digital &amp; Actuarial Pricing",
+  "path.p1": "Variables explicativas para los modelos de tarificación de coche y moto, integraciones por API entre Akur8 y Databricks, y sustitución de flujos manuales de Excel por scripts de Python que consolidan y validan ficheros de tarificación de gran volumen.",
+  "path.d2": "Sep 2024 — Jun 2026",
+  "path.t2": "Máster en Ciencias Actuariales y Financieras",
+  "path.p2": "8,71 sobre 10. Matrícula de honor en el TFM. Tarificación no vida, estadística actuarial, procesos estocásticos, series temporales y análisis multivariante.",
+  "path.d3": "Mar 2024 — Ago 2024",
+  "path.t3": "Securities Services Operations",
+  "path.p3": "Ejecución de órdenes de venta de renta variable en mercados del sur de Europa, conciliación diaria de las carteras de clientes, campañas de dividendos y control de la liquidación de cada operación.",
+  "path.d4": "Sep 2020 — Jun 2024",
+  "path.t4": "Grado en Economía Financiera y Actuarial",
+  "path.p4": "8,3 sobre 10. Delegado de curso y seis matrículas de honor.",
+  "proj.h2": "Proyectos",
+  "proj.1t": "Escenarios sintéticos para el IBEX 35",
+  "proj.1b": "Trabajo Fin de Máster",
+  "proj.1d": "Generé caminos de mercado que nunca ocurrieron con una TimeGAN y entrené dentro de ellos un agente PPO para gestionar una cartera. La idea era entrenarlo sobre mercados que no existieron y ver si aportaba valor esta metodología. Matrícula de honor y primer premio en los Premios TFM Santalucía 2025-2026.",
+  "proj.2t": "Modelo interno parcial",
+  "proj.2b": "Solvencia II",
+  "proj.2d": "Modelo actuarial sobre una cartera de asegurados que calcula el Best Estimate, el capital económico y el VaR y TVaR al 99,5% de cada riesgo y del agregado.",
+  "tag.stress": "Stress testing",
+  "sim.h2": "Value at Risk y Expected Shortfall",
+  "sim.intro": "Mueve los parámetros y mira cómo se desplaza la cola de la distribución. Es el mismo cálculo paramétrico que hay detrás del capital regulatorio, reducido a su forma más simple.",
+  "sim.inv": "Inversión",
+  "sim.vol": "Volatilidad anual",
+  "sim.hor": "Horizonte",
+  "sim.conf": "Confianza",
+  "sim.varD": "Pérdida que solo se supera con probabilidad 1 − α",
+  "sim.esD": "Pérdida media condicionada a superar el VaR",
+  "sim.shockK": "Shock 3σ",
+  "sim.shockD": "Movimiento adverso de tres desviaciones típicas",
+  "sim.note": "Supuesto: rendimientos normales de media cero, volatilidad escalada por la raíz del tiempo sobre 252 días hábiles. Un modelo real usaría colas más pesadas, pero la intuición de la cola es la misma.",
+  "aw.h2": "Reconocimientos",
+  "aw.sub": "Premio y matrículas de honor",
+  "aw.0": "Primer premio, Premios TFM",
+  "aw.1": "Trabajo Fin de Máster",
+  "aw.2": "Contabilidad de Entidades de Seguros",
+  "aw.3": "Prácticas Externas",
+  "aw.4": "Dirección de Ventas",
+  "aw.5": "Finanzas Corporativas",
+  "aw.6": "Introducción a la Estadística",
+  "aw.7": "Introducción al Derecho",
+  "cert.h2": "Licencias y certificaciones",
+  "cert.0": "Actuario colegiado",
+  "own.h2": "Proyecto personal",
+  "proj.3t": "BeatSleep",
+  "proj.3b": "App Store",
+  "proj.3d": "App para iPhone y Apple Watch que baja tu frecuencia cardíaca mientras duermes. El reloj lee tu pulso, vibra un poco por debajo y el corazón tiende a seguirlo. Escribí todo: la app de iPhone, la del Watch, los widgets, las complicaciones y los scripts que publican cada versión. Está en la App Store en siete idiomas.",
+  "proj.3l": "Ver en la App Store",
+  "ct.h2": "Hablemos",
+  "ct.p": "Si quieres ponerte en contacto conmigo, escríbeme por donde te resulte más cómodo.",
+  "ct.mail": "Correo",
+  "ct.tel": "Teléfono",
+  "foot.made": "Diseñada y escrita por mí"
 };
 
-const ES = {};
-document.querySelectorAll('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.innerHTML; });
+const EN = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
 
 const langBtn = document.getElementById('langBtn');
-let lang;
-try { lang = localStorage.getItem('lang'); } catch(e){}
-if (!lang) lang = (navigator.language || 'es').slice(0,2).toLowerCase();
-if (lang !== 'en') lang = 'es';
+/* English for everyone, unless this visitor picked Spanish with the button */
+let lang = 'en';
+try { if (localStorage.getItem('chosenLang') === 'es') lang = 'es'; } catch(e){}
 
 function applyLang(l){
   lang = l;
@@ -549,10 +566,12 @@ function applyLang(l){
   document.documentElement.lang = l;
   document.title = l === 'en' ? 'Javier Torres Rubio | Actuary' : 'Javier Torres Rubio | Actuario';
   langBtn.textContent = l === 'en' ? 'ES' : 'EN';
-  try { localStorage.setItem('lang', l); } catch(e){}
   render();
 }
-langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en'));
+langBtn.addEventListener('click', () => {
+  applyLang(lang === 'en' ? 'es' : 'en');
+  try { localStorage.setItem('chosenLang', lang); } catch(e){}
+});
 
 /* ═══════════ menu ═══════════ */
 const burger = document.getElementById('burger'), nav = document.getElementById('nav');
@@ -697,12 +716,13 @@ const gauss = () => Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*M
 function simulate(f){
   f.data = Array.from({length:f.n}, () => { let v = 0; return [0, ...Array.from({length:110}, () => v += gauss()/Math.sqrt(110))]; });
   /* highlight the path that ends closest to one deviation up */
+  const all = f.data.flat(); f.up = Math.max(...all); f.down = -Math.min(...all);
   f.data.sort((a,b) => Math.abs(b[110]-1.1) - Math.abs(a[110]-1.1));
 }
 function drawFan(f, t = 1){
   const d = Math.min(2, devicePixelRatio || 1), W = f.c.clientWidth, H = f.c.clientHeight, g = f.c.getContext('2d');
   f.c.width = W*d; f.c.height = H*d; g.scale(d,d); g.lineJoin = 'round';
-  const last = Math.max(1, Math.round(110*t)), X = i => i/110*(W-34), Y = v => H*.47 - v*H*.155;
+  const last = Math.max(1, Math.round(110*t)), X = i => i/110*(W-34), amp = Math.min(H*.155, (H*.47-6)/f.up, (H*.53-(f === fans[0] ? 58 : 6))/f.down), Y = v => H*.47 - v*amp;
   f.data.forEach((p,k) => {
     const top = k === f.n-1;
     g.beginPath(); for (let i=0;i<=last;i++) g.lineTo(X(i), Y(p[i]));
@@ -770,8 +790,9 @@ if (!still && 'IntersectionObserver' in window){
   function follow(){
     queued = false;
     const y = scrollY, H = innerHeight;
-    bar.style.setProperty('--s', clamp(y/(document.documentElement.scrollHeight-H)));
-    if (y < hero.offsetHeight) fans[0].c.style.transform = `translateY(${y*.14}px)`;
+    const h = hero.offsetHeight;
+    bar.classList.toggle('over', y > 4 && y < h-40);
+    bar.style.setProperty('--s', clamp((y-h)/(document.documentElement.scrollHeight-H-h)));
     const b = tl.getBoundingClientRect();
     tl.style.setProperty('--p', clamp((H*.68-b.top)/b.height));
     dots.forEach(d => d.classList.toggle('lit', d.getBoundingClientRect().top + 40 < H*.68));
