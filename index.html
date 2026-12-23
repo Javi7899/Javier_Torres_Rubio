@@ -81,6 +81,7 @@ p{color:var(--ink-2)}
 .proj-head{display:flex;flex-direction:column-reverse;gap:6px;margin-bottom:12px}
 .proj h3{font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .proj h3{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.note{position:absolute;left:24px;right:24px;bottom:16px;color:#cdd7db;font-size:.88rem;line-height:1.35}
 .badge{color:var(--accent);font-weight:600}
 .proj p{font-size:1.02rem}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -298,7 +299,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
     <div class="projects">
 
       <article class="proj">
-        <div class="art" style="background:#17262f"><canvas id="thesis" aria-hidden="true"></canvas></div>
+        <div class="art" style="background:#17262f"><canvas id="thesis" aria-hidden="true"></canvas><span class="note" data-i18n="proj.1c">Illustration: the agent moving the portfolio between assets</span></div>
         <div>
           <div class="proj-head">
             <h3 data-i18n="proj.1t">Synthetic scenarios for the IBEX 35</h3>
@@ -506,6 +507,7 @@ const ES = {
   "path.t4": "Grado en Economía Financiera y Actuarial",
   "path.p4": "8,3 sobre 10. Delegado de curso y seis matrículas de honor.",
   "proj.h2": "Proyectos",
+  "proj.1c": "Ilustración: el agente reparte la cartera entre activos",
   "proj.1t": "Escenarios sintéticos para el IBEX 35",
   "proj.1b": "Trabajo Fin de Máster",
   "proj.1d": "Generé caminos de mercado que nunca ocurrieron con una TimeGAN y entrené dentro de ellos un agente PPO para gestionar una cartera. La idea era entrenarlo sobre mercados que no existieron y ver si aportaba valor esta metodología. Matrícula de honor y primer premio en los Premios TFM Santalucía 2025-2026.",
@@ -711,7 +713,7 @@ addEventListener('resize', render);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 
 /* ═══════════ simulated paths ═══════════ */
-const fans = [['paths',130,'rgba(190,210,220,.2)'],['thesis',80,'rgba(160,188,202,.3)']].map(([id,n,col]) => ({c:el(id),n,col,data:[]}));
+const fans = [['paths',130,'rgba(190,210,220,.2)']].map(([id,n,col]) => ({c:el(id),n,col,data:[]}));
 const gauss = () => Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
 function simulate(f){
   f.data = Array.from({length:f.n}, () => { let v = 0; return [0, ...Array.from({length:110}, () => v += gauss()/Math.sqrt(110))]; });
@@ -722,7 +724,7 @@ function simulate(f){
 function drawFan(f, t = 1){
   const d = Math.min(2, devicePixelRatio || 1), W = f.c.clientWidth, H = f.c.clientHeight, g = f.c.getContext('2d');
   f.c.width = W*d; f.c.height = H*d; g.scale(d,d); g.lineJoin = 'round';
-  const last = Math.max(1, Math.round(110*t)), X = i => i/110*(W-34), amp = Math.min(H*.155, (H*.47-6)/f.up, (H*.53-(f === fans[0] ? 58 : 6))/f.down), Y = v => H*.47 - v*amp;
+  const last = Math.max(1, Math.round(110*t)), X = i => i/110*(W-34), amp = Math.min(H*.155, (H*.47-6)/f.up, (H*.53-58)/f.down), Y = v => H*.47 - v*amp;
   f.data.forEach((p,k) => {
     const top = k === f.n-1;
     g.beginPath(); for (let i=0;i<=last;i++) g.lineTo(X(i), Y(p[i]));
@@ -730,6 +732,42 @@ function drawFan(f, t = 1){
     if (top){ g.beginPath(); g.arc(X(last), Y(p[last]), 7, 0, 7); g.fillStyle = '#dcc9a0'; g.fill(); }
   });
 }
+/* ═══════════ portfolio weights, for the thesis ═══════════ */
+const river = { c: el('thesis'), t: 1, hues: ['#2b4553','#46667a','#6b8b9c','#dcc9a0','#8fabb8','#3a5768','#b9cad2'] };
+{
+  /* each asset's appeal drifts smoothly; a softmax turns the seven into weights that add up to one */
+  const waves = river.hues.map((_,k) => [1,2.3,3.7].map((f,j) => [f*(1+.13*k), k*2.1+j*1.7, 1.05/(1+j*.6)]));
+  river.w = Array.from({length:161}, (_,i) => {
+    const e = waves.map(ws => Math.exp(ws.reduce((a,[f,ph,amp]) => a + amp*Math.sin(i/160*f*5.2+ph), 0)));
+    const sum = e.reduce((a,b) => a+b);
+    return e.map(v => v/sum);
+  });
+}
+function drawRiver(t = river.t){
+  river.t = t;
+  const d = Math.min(2, devicePixelRatio || 1), W = river.c.clientWidth, H = river.c.clientHeight, g = river.c.getContext('2d');
+  river.c.width = W*d; river.c.height = H*d; g.scale(d,d);
+  const X = i => i/160*W, edge = W*t, B = H - (W < 400 ? 66 : 48); /* room for the caption */
+  const thick = i => B*(.62 + .1*Math.sin(i/160*5+.6) + .05*Math.sin(i/160*13));
+  const mid = i => B*(.52 + .035*Math.sin(i/160*7+2));
+  const top = river.w.map((w,i) => { let y = mid(i)-thick(i)/2; return [y, ...w.map(v => y += v*thick(i))]; });
+  g.save(); g.beginPath(); g.rect(0,0,edge,H); g.clip();
+  river.hues.forEach((hue,k) => {
+    g.beginPath();
+    for (let i=0;i<=160;i++) g.lineTo(X(i), top[i][k]);
+    for (let i=160;i>=0;i--) g.lineTo(X(i), top[i][k+1]);
+    g.closePath(); g.fillStyle = hue; g.fill();
+    g.strokeStyle = '#17262f'; g.lineWidth = 2; g.stroke();
+  });
+  g.restore();
+  if (t < .995){
+    const i = Math.min(160, Math.round(t*160)), y = (top[i][3]+top[i][4])/2;
+    g.fillStyle = '#fff'; g.fillRect(edge-1, top[i][0]-14, 2, top[i][7]-top[i][0]+28);
+    g.beginPath(); g.arc(edge, y, 7, 0, 7); g.fill();
+  }
+}
+drawRiver();
+
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = v => Math.max(0, Math.min(1, v));
 fans.forEach(f => { simulate(f); drawFan(f); });
@@ -747,7 +785,7 @@ el('again').addEventListener('click', () => { simulate(fans[0]); play(1300); });
 let lastW = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth === lastW) return;
-  lastW = innerWidth; run++; drawFan(fans[0]); drawFan(fans[1], fans[1].t ?? 1);
+  lastW = innerWidth; run++; drawFan(fans[0]); drawRiver();
 });
 
 if (!still && 'IntersectionObserver' in window){
@@ -797,7 +835,7 @@ if (!still && 'IntersectionObserver' in window){
     tl.style.setProperty('--p', clamp((H*.68-b.top)/b.height));
     dots.forEach(d => d.classList.toggle('lit', d.getBoundingClientRect().top + 40 < H*.68));
     const t = Math.max(.02, at(thesis,.88,.6));
-    if (t !== fans[1].t){ fans[1].t = t; drawFan(fans[1], t); }
+    if (t !== river.t) drawRiver(t);
     const q = at(bell,.88,.5);
     bell.style.setProperty('--p', q); bell.classList.toggle('done', q > .92);
     beat.style.setProperty('--p', at(beat,.85,.5));
