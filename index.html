@@ -4,269 +4,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Javier Torres Rubio | Actuario</title>
-<meta name="description" content="Actuario en AXA. Tarificación no vida, riesgo cuantitativo y machine learning. MSc en Ciencias Actuariales y Financieras, UC3M.">
+<meta name="description" content="Junior Pricing Developer en Munich Re Specialty. Actuario. Tarificación no vida, riesgo cuantitativo y machine learning. MSc en Ciencias Actuariales y Financieras, UC3M.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{
-  --bg:#fbfaf8;
-  --surface:#ffffff;
-  --line:#e6e2db;
-  --line-soft:#efece6;
-  --ink:#1a1a18;
-  --ink-2:#55524c;
-  --ink-3:#8a857d;
-  --accent:#1f4d8f;
-  --accent-soft:#eaf0f8;
-  --gold:#8a6d2f;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:16px;
-  line-height:1.6;
-  font-feature-settings:"cv05" 1,"ss01" 1;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-img{max-width:100%}
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--line:#dde1e2;--ink:#15202a;--ink-2:#46525b;--ink-3:#66727a;--accent:#2f5d78;--deep:#17262f;--tint:#f1f3f3;--hi:#dcc9a0}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.num{font-variant-numeric:tabular-nums lining-nums}
-.wrap{max-width:1020px;margin:0 auto;padding:0 28px}
-
-/* ───────────── header ───────────── */
-header{
-  position:sticky;top:0;z-index:100;
-  background:color-mix(in srgb,var(--bg) 86%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line-soft);
-}
-.navbar{display:flex;align-items:center;gap:22px;height:62px}
-.brand{
-  font-family:'Instrument Serif',Georgia,serif;font-size:1.28rem;
-  letter-spacing:-.005em;text-decoration:none;white-space:nowrap;
-  opacity:0;transform:translateY(-3px);transition:opacity .3s ease,transform .3s ease;
-  pointer-events:none;
-}
-.brand.show{opacity:1;transform:none;pointer-events:auto}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:6px}
+main :focus-visible{outline-color:var(--accent)}
+#inicio :focus-visible,#contacto :focus-visible{outline-color:var(--hi)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{position:sticky;top:0;z-index:100;background:var(--deep);color:#fff}
+.navbar{display:flex;align-items:center;gap:24px;height:68px}
+.brand{font-weight:800;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .navlinks{display:flex;gap:26px;margin-left:auto}
-.navlinks a{
-  text-decoration:none;color:var(--ink-3);font-size:.845rem;font-weight:500;
-  letter-spacing:-.005em;position:relative;padding:3px 0;transition:color .2s;
-}
-.navlinks a::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;
-  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
-}
-.navlinks a:hover{color:var(--ink)}
-.navlinks a.active{color:var(--ink)}
-.navlinks a.active::after{transform:scaleX(1)}
-.tools{display:flex;gap:7px;align-items:center}
-.iconbtn{
-  font-family:inherit;font-size:.76rem;font-weight:600;letter-spacing:.03em;
-  background:none;border:1px solid var(--line);color:var(--ink-3);
-  height:31px;min-width:36px;padding:0 9px;border-radius:999px;cursor:pointer;
-  display:grid;place-items:center;transition:.2s;
-}
-.iconbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+.navlinks a{text-decoration:none;font-size:.92rem;font-weight:500;color:#c3ced3;padding:10px 0;box-shadow:inset 0 0 0 transparent;transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:#fff}
+.navlinks a.active{box-shadow:inset 0 -3px 0 var(--hi)}
+.tools{display:flex;gap:8px}
+.iconbtn{font:600 .86rem/1 inherit;font-family:inherit;background:none;border:1.5px solid #7d919c;color:#fff;height:44px;min-width:48px;border-radius:999px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:hover{background:#fff;color:var(--deep)}
 .burger{display:none}
-
-/* ───────────── sections ───────────── */
-section{padding:92px 0;position:relative}
-section+section{border-top:1px solid var(--line-soft)}
-.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
-.snum{
-  font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.06em;
-  font-variant-numeric:tabular-nums;padding-top:6px;
-}
-.srule{flex:1;height:1px;background:var(--line);align-self:center;margin-left:4px}
-h1{
-  font-family:'Instrument Serif',Georgia,serif;font-weight:400;
-  font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.02em;
-}
-h1 em{font-style:italic;color:var(--accent)}
-h2{
-  font-family:'Instrument Serif',Georgia,serif;font-weight:400;
-  font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;letter-spacing:-.015em;
-}
-h3{font-size:1.02rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+section{padding:clamp(64px,8vw,112px) 0}
+h1{font-weight:800;font-size:clamp(2.9rem,6.3vw,5.6rem);line-height:.98;letter-spacing:-.045em}
+h2{font-weight:800;font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.05;letter-spacing:-.035em}
+h3{font-weight:700;font-size:1.2rem;line-height:1.25;letter-spacing:-.015em}
 p{color:var(--ink-2)}
-.prose{max-width:64ch}
-.prose p+p{margin-top:16px}
-
-/* ───────────── hero ───────────── */
-#inicio{padding:104px 0 88px;border-top:none}
-.kicker{
-  font-size:.8rem;font-weight:600;letter-spacing:-.005em;color:var(--accent);
-  margin-bottom:22px;display:flex;align-items:center;gap:11px;
-}
-.kicker::before{content:"";width:26px;height:1.5px;background:var(--accent);flex:none}
-.hero-sub{font-size:1.16rem;max-width:54ch;margin-top:26px;color:var(--ink-2)}
-.figs{
-  display:flex;flex-wrap:wrap;gap:0;margin-top:46px;
-  border-top:1px solid var(--line);
-}
-.fig{padding:20px 34px 4px 0;margin-right:34px;border-right:1px solid var(--line)}
-.fig:last-child{border-right:none;margin-right:0}
-.fig .n{
-  font-family:'Instrument Serif',Georgia,serif;font-size:2.15rem;line-height:1;
-  letter-spacing:-.02em;font-variant-numeric:tabular-nums;
-}
-.fig .l{font-size:.78rem;color:var(--ink-3);margin-top:7px;letter-spacing:-.005em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-  padding:11px 20px;border-radius:999px;font-size:.87rem;font-weight:500;
-  letter-spacing:-.005em;border:1px solid var(--line);color:var(--ink);
-  background:var(--surface);transition:.2s;
-}
-.btn:hover{border-color:var(--ink-3);transform:translateY(-1px)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
-
-/* ───────────── about ───────────── */
-.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
-.pillars{display:flex;flex-direction:column;gap:2px}
-.pillar{padding:18px 0;border-top:1px solid var(--line)}
-.pillar:last-child{border-bottom:1px solid var(--line)}
-.pillar h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.pillar h3 i{color:var(--accent);font-size:.86rem;width:16px}
-.pillar p{font-size:.88rem;line-height:1.55}
-
-/* ───────────── timeline ───────────── */
-.tl{position:relative}
-.tl-item{
-  display:grid;grid-template-columns:160px 1fr;gap:28px;
-  padding:26px 0;border-top:1px solid var(--line);
-}
-.tl-item:last-child{border-bottom:1px solid var(--line)}
-.tl-date{
-  font-size:.79rem;color:var(--ink-3);font-variant-numeric:tabular-nums;
-  letter-spacing:-.005em;padding-top:3px;
-}
-.tl-org{font-size:.88rem;color:var(--accent);font-weight:500;margin-top:2px}
-.tl-body p{font-size:.9rem;margin-top:9px;line-height:1.55;max-width:62ch}
-
-/* ───────────── projects ───────────── */
-.projects{display:flex;flex-direction:column}
-.proj{
-  display:grid;grid-template-columns:1fr 300px;gap:40px;
-  padding:34px 0;border-top:1px solid var(--line);align-items:start;
-}
-.proj:last-child{border-bottom:1px solid var(--line)}
-.proj-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:11px}
-.badge{
-  font-size:.68rem;font-weight:600;letter-spacing:.02em;
-  padding:3px 10px;border-radius:999px;white-space:nowrap;
-  background:var(--accent-soft);color:var(--accent);
-}
-.proj p{font-size:.93rem;line-height:1.6}
-.proj-side{display:flex;flex-direction:column;gap:14px;padding-top:2px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{
-  font-size:.74rem;color:var(--ink-2);letter-spacing:-.005em;
-  border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:var(--surface);
-}
-.plink{
-  font-size:.85rem;font-weight:500;color:var(--accent);text-decoration:none;
-  display:inline-flex;align-items:center;gap:8px;
-}
-.plink:hover{text-decoration:underline}
-
-/* ───────────── simulator ───────────── */
-.sim{display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:start}
-.sim-controls{display:flex;flex-direction:column;gap:19px}
-.ctrl label{
-  display:flex;justify-content:space-between;align-items:baseline;
-  font-size:.83rem;color:var(--ink-2);margin-bottom:9px;font-weight:500;letter-spacing:-.005em;
-}
-.ctrl label b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.ctrl input[type=range]{width:100%;accent-color:var(--accent);height:3px;cursor:pointer}
-.sim-out{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:22px;border-top:1px solid var(--line)}
-.metric{padding:16px 22px 16px 0;border-right:1px solid var(--line)}
-.metric:last-child{border-right:none}
-.metric .k{font-size:.76rem;color:var(--ink-3);font-weight:600;letter-spacing:-.005em}
-.metric .v{
-  font-family:'Instrument Serif',Georgia,serif;font-size:1.72rem;line-height:1.1;
-  margin-top:6px;letter-spacing:-.015em;font-variant-numeric:tabular-nums;
-}
-.metric .d{font-size:.76rem;color:var(--ink-3);margin-top:6px;line-height:1.45}
-#dist{
-  width:100%;height:200px;display:block;background:var(--surface);
-  border:1px solid var(--line);border-radius:4px;
-}
-.sim-note{font-size:.8rem;color:var(--ink-3);margin-top:14px;line-height:1.55;max-width:70ch}
-
-/* ───────────── lists ───────────── */
-.rows{border-top:1px solid var(--line)}
-.row{display:flex;align-items:baseline;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
-.row .t{font-weight:500;font-size:.94rem;flex:1;min-width:0;letter-spacing:-.005em}
-.row .o{font-size:.83rem;color:var(--ink-2);white-space:nowrap}
-.row .m{font-size:.8rem;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:34px;text-align:right}
-.row .dot{width:5px;height:5px;border-radius:50%;flex:none;align-self:center}
-.dot.gold{background:var(--gold)}
-.dot.blue{background:var(--accent)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
-
-/* ───────────── contact ───────────── */
-.contact-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.cbtn{
-  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
-  border:1px solid var(--line);background:var(--surface);border-radius:999px;
-  padding:12px 20px;font-size:.88rem;font-weight:500;letter-spacing:-.005em;transition:.2s;
-}
-.cbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.cbtn i{font-size:.98rem;width:17px;text-align:center}
-
-footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:var(--ink-3)}
-.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-
-/* ───────────── reveal ───────────── */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .rv{opacity:1;transform:none;transition:none}
-  .brand{transition:none}
-  html{scroll-behavior:auto}
-  .btn:hover,.cbtn:hover{transform:none}
-}
-
-/* ───────────── responsive ───────────── */
-@media (max-width:900px){
-  .about-grid{grid-template-columns:1fr;gap:38px}
-  .proj{grid-template-columns:1fr;gap:18px}
-  .proj-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
-  .sim{grid-template-columns:1fr;gap:28px}
-  .two-col{grid-template-columns:1fr;gap:0}
+.shead{margin-bottom:clamp(28px,4vw,52px)}
+.prose{max-width:62ch}.prose p+p{margin-top:18px}
+/* hero */
+#inicio{background:var(--deep);color:#fff;padding:0;overflow:hidden}
+#inicio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;min-height:min(680px,calc(100svh - 68px));align-items:center}
+.hero-txt{padding:56px 0}
+.kicker{font-weight:600;font-size:1.06rem;color:var(--hi);margin-bottom:20px}
+.hero-sub{font-size:1.16rem;color:#cdd7db;max-width:44ch;margin-top:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn,.cbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid #7d919c;color:#fff;transition:background .2s,color .2s}
+.btn:hover,.cbtn:hover{background:#fff;color:var(--deep);border-color:#fff}
+.btn.primary{background:var(--hi);border-color:var(--hi);color:var(--ink)}
+.btn.primary:hover{background:#fff;border-color:#fff}
+.hero-art{align-self:stretch;position:relative;margin-right:calc(-1*max(clamp(20px,4vw,48px),(100vw - 1240px)/2 + 48px));min-height:300px}
+.hero-art canvas{position:absolute;inset:0;width:100%;height:100%}
+.again{position:absolute;left:0;bottom:22px;background:var(--deep);border:0;color:#cdd7db;font:500 .88rem/1.3 inherit;font-family:inherit;padding:12px 14px 12px 0;cursor:pointer;text-align:left}
+.again:hover{color:#fff}.again i{color:var(--hi);margin-right:8px}
+/* figures */
+.figband{background:var(--tint)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:34px}
+.fig .n{font-weight:800;font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:1;letter-spacing:-.05em}
+.fig .l{font-weight:500;margin-top:8px;font-size:1rem;line-height:1.35}
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:start}
+.about-grid .prose p:first-child{font-size:1.5rem;line-height:1.35;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.pillars{background:var(--tint);border-radius:24px;padding:12px 30px}
+.pillar{padding:22px 0}.pillar+.pillar{border-top:1px solid #dde1e2}
+.pillar h3 i{color:var(--accent);width:28px;font-size:1rem}
+.pillar p{margin-top:6px;font-size:1rem}
+/* path */
+#trayectoria{background:var(--tint)}
+.tl{display:grid;gap:12px}
+.tl-item{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;background:#fff;border-radius:20px;padding:28px 32px}
+.tl-date{font-weight:500;color:var(--ink-3);padding-top:2px}
+.tl-org{color:var(--accent);font-weight:600;margin-top:3px}
+.tl-body p{margin-top:10px;max-width:68ch;font-size:1rem}
+.tl-item:first-child{background:var(--deep);color:#fff;padding-block:38px}
+.tl-item:first-child .tl-date{color:#cdd7db}.tl-item:first-child .tl-org{color:var(--hi);font-size:1.15rem}
+.tl-item:first-child h3{font-size:1.8rem;font-weight:800;letter-spacing:-.03em}
+/* projects */
+.projects{display:grid;gap:24px}
+.proj{border-radius:24px;overflow:hidden;background:var(--tint)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto}
+.proj .art{grid-row:1/3;grid-column:2;min-height:380px;height:100%}.proj:nth-child(2) .art{grid-column:1}.proj:nth-child(2)>div:not(.art){grid-column:2}
+.art{position:relative;overflow:hidden}.art canvas,.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.proj>div:not(.art){padding:30px 32px 0}.proj>.proj-side{padding-top:20px!important;padding-bottom:32px!important}
+.proj-head{display:flex;flex-direction:column-reverse;gap:6px;margin-bottom:12px}
+.proj h3{font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.proj h3{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.badge{color:var(--accent);font-weight:600}
+.proj p{font-size:1.02rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:#fff;border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:500}
+.plink{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:10px;color:var(--accent);font-weight:600}
+/* simulator */
+#riesgo{border-bottom:1px solid var(--line)}
+.sim{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.sim-controls{display:grid;gap:26px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
+.ctrl input{width:100%;height:28px;accent-color:var(--accent);cursor:pointer}
+.sim-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:26px}
+.metric .k{font-weight:600;color:var(--ink-2)}
+.metric .v{font-weight:800;font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1.1;margin-top:2px}
+.metric:first-child .v{color:var(--accent)}
+.metric .d{font-size:.88rem;color:var(--ink-3);margin-top:6px;line-height:1.4}
+#dist{width:100%;height:300px;display:block;background:var(--tint);border-radius:20px}
+.sim-note{font-size:.88rem;color:var(--ink-3);margin-top:14px;max-width:76ch}
+/* lists */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(36px,6vw,88px)}
+.row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .dot{display:none}.row .t{flex:1;font-weight:500}.row .o{color:var(--ink-2);font-size:.95rem}.row .m{color:var(--ink-3);font-size:.95rem;font-variant-numeric:tabular-nums}
+.two-col>div:first-child .row:first-child{background:#f1e9d8;border:0;border-radius:14px;padding:20px;margin-bottom:6px}
+.two-col>div:first-child .row:first-child *{color:var(--ink);font-weight:700}
+/* contact */
+#contacto{background:var(--deep);color:#fff;padding-bottom:72px}
+#contacto h2{font-size:clamp(2.6rem,6vw,4.8rem)}#contacto .shead{margin-bottom:20px}
+#contacto p{color:#cdd7db;font-size:1.16rem}
+.contact-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+footer{background:var(--deep);color:#c3ced3;font-size:.92rem;padding-bottom:36px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* motion: only when the script adds .anim, so without it everything is simply visible */
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hi);transform:scaleX(var(--s,0));transform-origin:left}
+.tl{position:relative;padding-left:38px}
+.tl::before,.tl::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;border-radius:2px;background:#cfd6d8}
+.tl::after{background:var(--accent);transform:scaleY(var(--p,1));transform-origin:top}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;z-index:1;left:-36px;top:34px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--tint);transition:background .4s,transform .4s}
+.anim .tl-item:not(.lit)::before{background:#cfd6d8;transform:scale(.7)}
+.bell{transform:scaleY(var(--p,1));transform-box:view-box;transform-origin:0 100%}
+.cut{transition:opacity .5s}
+.anim .art:not(.done) .cut{opacity:0}
+.beat{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.ring{transform-box:view-box;transform-origin:50% 50%}
+.anim .r{opacity:0;transform:translateY(34px)}
+.anim .r.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.anim .hero-txt>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .hero-txt>:nth-child(2){animation-delay:.08s}
+.anim .hero-txt>:nth-child(3){animation-delay:.18s}
+.anim .hero-txt>:nth-child(4){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.anim .live .ring{animation:pulse 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media print{.anim .r{opacity:1;transform:none}}
+@media (hover:hover){.btn i{transition:transform .25s}.btn:hover .fa-arrow-down{transform:translateY(3px)}}
+@media (pointer:coarse){.ctrl input{height:44px}.sim-controls{gap:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:960px){
+ .burger{display:grid}.tools{margin-left:auto}
+ .navlinks{position:absolute;inset:68px 0 auto;background:var(--deep);flex-direction:column;gap:0;padding:4px clamp(20px,4vw,48px) 22px;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s;max-height:calc(100svh - 68px);overflow-y:auto}
+ .navlinks.open{visibility:visible;opacity:1;transform:none}.navlinks a{padding:13px 0;font-size:1.05rem}.navlinks a.active{box-shadow:none}
+ .about-grid,.sim,.two-col{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
-  .burger{display:grid}
-  .navlinks{
-    position:fixed;inset:62px 0 auto 0;background:var(--bg);
-    border-bottom:1px solid var(--line);flex-direction:column;gap:0;
-    margin:0;padding:6px 28px 20px;display:none;
-  }
-  .navlinks.open{display:flex}
-  .navlinks a{padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:.95rem}
-  .navlinks a::after{display:none}
-  .tools{margin-left:auto}
-  section{padding:64px 0}
-  #inicio{padding:70px 0 62px}
-  .tl-item{grid-template-columns:1fr;gap:8px}
-  .sim-out{grid-template-columns:1fr;border-top:none}
-  .metric{border-right:none;border-top:1px solid var(--line);padding:14px 0}
-  .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .fig{padding:16px 8px 4px;margin-right:0;text-align:center}
-  .fig .n{font-size:1.75rem}
-  .fig .l{font-size:.73rem}
-  .row{flex-wrap:wrap;gap:4px 14px}
-  .row .t{flex-basis:calc(100% - 22px)}
+ #inicio .wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+ .hero-txt{padding:44px 0 8px}.hero-art{margin-inline:calc(-1*clamp(20px,4vw,48px));height:300px}.again{left:20px;bottom:8px}
+ .figs{gap:14px}.fig .n{font-size:2rem}.fig .l{font-size:.9rem}
+ .tl-item{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px}
+ .proj{display:flex;flex-direction:column}.proj .art{min-height:0;height:250px;flex:none}
+ .proj>div:not(.art){padding-inline:24px}
+ .sim-out{grid-template-columns:minmax(0,1fr);gap:16px}.pillars{padding-inline:24px}
+ .row{flex-wrap:wrap;gap:2px 14px}.row .t{flex-basis:100%}
+ .tl{padding-left:28px}.tl::before,.tl::after{left:5px}.tl-item::before{left:-29px;top:30px;width:12px;height:12px}
 }
+@media (max-width:380px){.btn,.cbtn{padding:0 18px}.figs{gap:10px}.fig .n{font-size:1.7rem}.fig .l{font-size:.84rem}.tl-item{padding:20px}}
+@media (min-width:1700px){.wrap{max-width:1400px}body{font-size:18px}#inicio .wrap{min-height:min(820px,calc(100svh - 68px))}.hero-art{margin-right:calc(-1*((100vw - 1400px)/2 + 48px))}}
 </style>
 </head>
 <body>
@@ -293,43 +186,42 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
 
 <!-- ══ HERO ══ -->
 <section id="inicio">
-  <div class="wrap">
-    <div class="kicker" data-i18n="hero.role">Actuario en AXA</div>
+  <div class="wrap"><div class="hero-txt">
+    <div class="kicker" data-i18n="hero.role">Junior Pricing Developer en Munich Re Specialty</div>
     <h1>Javier Torres Rubio</h1>
-    <p class="hero-sub" data-i18n="hero.sub">Tarificación no vida en el equipo de Actuarial Digital Business y Motor Pricing de AXA. Antes, Securities Services en BNP Paribas CIB.</p>
-
-    <div class="figs">
-      <div class="fig"><div class="n" data-i18n="fig.1n">8,71</div><div class="l" data-i18n="fig.1">Máster, UC3M</div></div>
-      <div class="fig"><div class="n">+20%</div><div class="l" data-i18n="fig.2">Conversión, AXA</div></div>
-      <div class="fig"><div class="n">7</div><div class="l" data-i18n="fig.3">Matrículas de honor</div></div>
-    </div>
+    <p class="hero-sub" data-i18n="hero.sub">Actuario por la UC3M y miembro del Instituto de Actuarios de España. Antes estuve en Digital &amp; Actuarial Pricing en AXA y en Securities Services en BNP Paribas CIB.</p>
 
     <div class="hero-cta">
       <a class="btn primary" href="#proyectos"><span data-i18n="hero.cta1">Ver proyectos</span><i class="fas fa-arrow-down"></i></a>
       <a class="btn" href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
-    </div>
+    </div></div>
+    <div class="hero-art"><canvas id="paths" aria-hidden="true"></canvas>
+      <button class="again" id="again"><i class="fas fa-rotate-right"></i><span data-i18n="hero.again">Mercados simulados que nunca ocurrieron. Generar otros</span></button></div>
   </div>
 </section>
+<div class="figband"><div class="wrap figs">
+  <div class="fig"><div class="n" data-i18n="fig.0n">1.º</div><div class="l" data-i18n="fig.0">Premios TFM Santalucía</div></div>
+  <div class="fig"><div class="n" data-i18n="fig.1n">8,71</div><div class="l" data-i18n="fig.1">Máster, UC3M</div></div>
+  <div class="fig"><div class="n">7</div><div class="l" data-i18n="fig.3">Matrículas de honor</div></div>
+</div></div>
 
 <!-- ══ SOBRE MÍ ══ -->
 <section id="sobre">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="shead">
-      <span class="snum">01</span>
       <h2 data-i18n="about.h2">Sobre mí</h2>
-      <span class="srule"></span>
     </div>
     <div class="about-grid">
       <div class="prose">
-        <p data-i18n="about.p1">Trabajo en el equipo de Actuarial Digital Business y Motor Pricing de AXA. Construyo en Python las variables explicativas que alimentan los modelos de regresión de tarificación de coche y moto, y escribo las integraciones por API entre Akur8 y Databricks, para que modelos y bases de datos pasen de una plataforma a otra sin que nadie exporte ficheros a mano.</p>
-        <p data-i18n="about.p2">Encontré un error en uno de nuestros modelos de tarificación. Corregirlo subió la tasa de conversión un 20% sobre un volumen alto de primas.</p>
-        <p data-i18n="about.p3">Máster en Ciencias Actuariales y Financieras por la Universidad Carlos III de Madrid, 8,71 sobre 10, con matrícula de honor en el TFM. Antes del máster pasé seis meses en BNP Paribas CIB, en Securities Services, ejecutando órdenes de renta variable en mercados del sur de Europa y conciliando las carteras de los clientes al cierre de cada día.</p>
-        <p data-i18n="about.p4">Fuera del trabajo corro. Tres medias maratones y entrenando la primera completa. De ahí salió BeatSleep, una app para iPhone y Apple Watch que ya está publicada en la App Store.</p>
+        <p data-i18n="about.p1">Trabajo como Junior Pricing Developer en Munich Re Specialty Global Markets.</p>
+        <p data-i18n="about.p2">Antes pasé nueve meses en el equipo de Digital &amp; Actuarial Pricing de AXA. Construí en Python las variables explicativas que alimentan los modelos de tarificación y escribí las integraciones por API entre Akur8 y Databricks, para que modelos y bases de datos pasen de una plataforma a otra sin que nadie exporte ficheros a mano. También encontré un error en uno de los modelos: corregirlo subió la tasa de conversión un 20% sobre un volumen alto de primas.</p>
+        <p data-i18n="about.p3">Máster en Ciencias Actuariales y Financieras por la Universidad Carlos III de Madrid, 8,71 sobre 10, con matrícula de honor en el TFM y primer premio en los Premios TFM Santalucía 2025-2026. Antes del máster pasé seis meses en BNP Paribas CIB, en Securities Services, ejecutando órdenes de renta variable en mercados del sur de Europa y conciliando las carteras de los clientes al cierre de cada día.</p>
+        <p data-i18n="about.p4">Fuera del trabajo me gusta salir a correr. He corrido tres medias maratones y estoy preparándome para mi primera maratón completa. De ahí salió BeatSleep, una app para iPhone y Apple Watch que trata de mejorar el sueño de la gente y que ya está publicada en la App Store.</p>
       </div>
       <div class="pillars">
         <div class="pillar">
           <h3><i class="fas fa-chart-line"></i><span data-i18n="about.c1t">Tarificación no vida</span></h3>
-          <p data-i18n="about.c1d">Modelos de regresión para coche y moto, construcción de variables y automatización del proceso en Python.</p>
+          <p data-i18n="about.c1d">Modelos de regresión, construcción de variables y automatización del proceso en Python.</p>
         </div>
         <div class="pillar">
           <h3><i class="fas fa-shield-halved"></i><span data-i18n="about.c2t">Riesgo cuantitativo</span></h3>
@@ -346,17 +238,22 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
 
 <!-- ══ TRAYECTORIA ══ -->
 <section id="trayectoria">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="shead">
-      <span class="snum">02</span>
       <h2 data-i18n="path.h2">Trayectoria</h2>
-      <span class="srule"></span>
     </div>
     <div class="tl">
       <div class="tl-item">
-        <div class="tl-date" data-i18n="path.d1">Abr 2026 — Actualidad</div>
+        <div class="tl-date" data-i18n="path.d0">Ene 2027 — Actualidad</div>
         <div class="tl-body">
-          <h3 data-i18n="path.t1">Motor Pricing &amp; Actuarial Digital Business</h3>
+          <h3>Junior Pricing Developer</h3>
+          <div class="tl-org">Munich Re Specialty Global Markets</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date" data-i18n="path.d1">Abr 2026 — Dic 2026</div>
+        <div class="tl-body">
+          <h3 data-i18n="path.t1">Digital &amp; Actuarial Pricing</h3>
           <div class="tl-org">AXA</div>
           <p data-i18n="path.p1">Variables explicativas para los modelos de tarificación de coche y moto, integraciones por API entre Akur8 y Databricks, y sustitución de flujos manuales de Excel por scripts de Python que consolidan y validan ficheros de tarificación de gran volumen.</p>
         </div>
@@ -391,21 +288,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
 
 <!-- ══ PROYECTOS ══ -->
 <section id="proyectos">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="shead">
-      <span class="snum">03</span>
       <h2 data-i18n="proj.h2">Proyectos</h2>
-      <span class="srule"></span>
     </div>
     <div class="projects">
 
       <article class="proj">
+        <div class="art" style="background:#17262f"><canvas id="thesis" aria-hidden="true"></canvas></div>
         <div>
           <div class="proj-head">
             <h3 data-i18n="proj.1t">Escenarios sintéticos para el IBEX 35</h3>
             <span class="badge" data-i18n="proj.1b">Trabajo Fin de Máster</span>
           </div>
-          <p data-i18n="proj.1d">Generé caminos de mercado que nunca ocurrieron con una TimeGAN y entrené dentro de ellos un agente PPO para gestionar una cartera. La idea era entrenarlo sobre mercados que no existieron y ver si aportaba valor esta metodología. Calificado con matrícula de honor.</p>
+          <p data-i18n="proj.1d">Generé caminos de mercado que nunca ocurrieron con una TimeGAN y entrené dentro de ellos un agente PPO para gestionar una cartera. La idea era entrenarlo sobre mercados que no existieron y ver si aportaba valor esta metodología. Matrícula de honor y primer premio en los Premios TFM Santalucía 2025-2026.</p>
         </div>
         <div class="proj-side">
           <div class="tags"><span class="tag">Python</span><span class="tag">TimeGAN</span><span class="tag">PPO</span><span class="tag">PyTorch</span></div>
@@ -413,6 +309,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
       </article>
 
       <article class="proj">
+        <div class="art" style="background:#17262f"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><polygon class="bell" points="0,400 0,327.0 4,326.4 8,325.7 12,325.0 16,324.1 20,323.1 24,321.9 28,320.6 32,319.1 36,317.4 40,315.6 44,313.4 48,311.1 52,308.5 56,305.6 60,302.4 64,298.9 68,295.0 72,290.9 76,286.4 80,281.5 84,276.3 88,270.8 92,264.8 96,258.6 100,252.0 104,245.1 108,237.9 112,230.4 116,222.8 120,214.9 124,206.8 128,198.7 132,190.5 136,182.3 140,174.2 144,166.1 148,158.3 152,150.7 156,143.4 160,136.5 164,130.1 168,124.1 172,118.7 176,113.9 180,109.7 184,106.3 188,103.6 192,101.6 196,100.4 200,100.0 204,100.4 208,101.6 212,103.6 216,106.3 220,109.7 224,113.9 228,118.7 232,124.1 236,130.1 240,136.5 244,143.4 248,150.7 252,158.3 256,166.1 260,174.2 264,182.3 268,190.5 272,198.7 276,206.8 280,214.9 284,222.8 288,230.4 292,237.9 296,245.1 300,252.0 304,258.6 308,264.8 312,270.8 316,276.3 320,281.5 324,286.4 328,290.9 332,295.0 336,298.9 340,302.4 344,305.6 348,308.5 352,311.1 356,313.4 360,315.6 364,317.4 368,319.1 372,320.6 376,321.9 380,323.1 384,324.1 388,325.0 392,325.7 396,326.4 400,327.0 400,400" fill="#3d5563"/><polygon class="bell" points="0,400 0,327.0 4,326.4 8,325.7 12,325.0 16,324.1 20,323.1 24,321.9 28,320.6 32,319.1 36,317.4 40,315.6 44,313.4 48,311.1 52,308.5 56,305.6 60,302.4 64,298.9 68,295.0 72,290.9 76,286.4 80,281.5 84,276.3 88,270.8 92,264.8 96,258.6 100,252.0 104,245.1 108,237.9 112,230.4 116,222.8 120,214.9 124,206.8 128,198.7 128,400" fill="#dcc9a0"/><path class="cut" d="M128 400V90" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><span class="cut" style="position:absolute;left:32%;top:22.5%;transform:translate(-100%,0);padding-right:12px;color:#fff;font-weight:700">VaR</span></div>
         <div>
           <div class="proj-head">
             <h3 data-i18n="proj.2t">Modelo interno parcial</h3>
@@ -425,19 +322,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
         </div>
       </article>
 
-      <article class="proj">
-        <div>
-          <div class="proj-head">
-            <h3 data-i18n="proj.3t">BeatSleep</h3>
-            <span class="badge" data-i18n="proj.3b">App Store</span>
-          </div>
-          <p data-i18n="proj.3d">App para iPhone y Apple Watch que baja tu frecuencia cardíaca mientras duermes. El reloj lee tu pulso, vibra un poco por debajo y el corazón tiende a seguirlo. Escribí todo: la app de iPhone, la del Watch, los widgets, las complicaciones y los scripts que publican cada versión. Está en la App Store en siete idiomas.</p>
-        </div>
-        <div class="proj-side">
-          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">watchOS</span><span class="tag">HealthKit</span></div>
-          <a class="plink" href="https://apps.apple.com/app/id6805001777" target="_blank" rel="noopener"><i class="fab fa-app-store-ios"></i><span data-i18n="proj.3l">Ver en la App Store</span></a>
-        </div>
-      </article>
 
     </div>
   </div>
@@ -445,11 +329,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
 
 <!-- ══ SIMULADOR ══ -->
 <section id="riesgo">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="shead">
-      <span class="snum">04</span>
       <h2 data-i18n="sim.h2">Value at Risk y Expected Shortfall</h2>
-      <span class="srule"></span>
     </div>
     <p class="prose" style="margin-bottom:34px" data-i18n="sim.intro">Mueve los parámetros y mira cómo se desplaza la cola de la distribución. Es el mismo cálculo paramétrico que hay detrás del capital regulatorio, reducido a su forma más simple.</p>
     <div class="sim">
@@ -495,16 +377,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
 
 <!-- ══ RECONOCIMIENTOS ══ -->
 <section id="reconocimientos">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="shead">
-      <span class="snum">05</span>
       <h2 data-i18n="aw.h2">Reconocimientos</h2>
-      <span class="srule"></span>
     </div>
     <div class="two-col">
       <div>
-        <h3 style="margin-bottom:14px" data-i18n="aw.sub">Siete matrículas de honor</h3>
+        <h3 style="margin-bottom:14px" data-i18n="aw.sub">Premio y matrículas de honor</h3>
         <div class="rows">
+          <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.0">Primer premio, Premios TFM</span><span class="o">Santalucía</span><span class="m">2026</span></div>
           <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.1">Trabajo Fin de Máster</span><span class="o">UC3M</span><span class="m">2026</span></div>
           <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.2">Contabilidad de Entidades de Seguros</span><span class="o">UC3M</span><span class="m">2025</span></div>
           <div class="row"><span class="dot gold"></span><span class="t" data-i18n="aw.3">Prácticas Externas</span><span class="o">URJC</span><span class="m">2024</span></div>
@@ -517,8 +398,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
       <div>
         <h3 style="margin-bottom:14px" data-i18n="cert.h2">Licencias y certificaciones</h3>
         <div class="rows">
+          <div class="row"><span class="dot blue"></span><span class="t" data-i18n="cert.0">Actuario colegiado</span><span class="o">IAE</span><span class="m">2026</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">Global Private Bank Job Simulation</span><span class="o">JPMorgan</span><span class="m">2023</span></div>
-          <div class="row"><span class="dot blue"></span><span class="t">FCE B2 First</span><span class="o">Cambridge</span><span class="m">2023</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">SAS Programming 1: Essentials</span><span class="o">SAS</span><span class="m">2023</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">SAS Programming for R Users</span><span class="o">SAS</span><span class="m">2023</span></div>
           <div class="row"><span class="dot blue"></span><span class="t">Data Literacy Essentials</span><span class="o">SAS</span><span class="m">2023</span></div>
@@ -528,15 +409,38 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
   </div>
 </section>
 
+<!-- ══ BEATSLEEP ══ -->
+<section id="beatsleep" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <h2 data-i18n="own.h2">Proyecto personal</h2>
+    </div>
+    <div class="projects">
+      <article class="proj">
+        <div class="art" style="background:#17262f"><svg viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#7d919c"><circle class="ring" style="--i:1" cx="300" cy="125" r="34" stroke-width="7.0" opacity="1.00"/><circle class="ring" style="--i:2" cx="300" cy="125" r="58" stroke-width="6.0" opacity="0.88"/><circle class="ring" style="--i:3" cx="300" cy="125" r="84" stroke-width="5.0" opacity="0.76"/><circle class="ring" style="--i:4" cx="300" cy="125" r="112" stroke-width="4.0" opacity="0.64"/><circle class="ring" style="--i:5" cx="300" cy="125" r="142" stroke-width="3.0" opacity="0.52"/><circle class="ring" style="--i:6" cx="300" cy="125" r="174" stroke-width="2.0" opacity="0.40"/><circle class="ring" style="--i:7" cx="300" cy="125" r="208" stroke-width="1.5" opacity="0.28"/></g><path class="beat" pathLength="1" d="M0 125H232l14-34 20 74 20-96 18 76 10-20H600" fill="none" stroke="#dcc9a0" stroke-width="5" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="proj-head">
+            <h3 data-i18n="proj.3t">BeatSleep</h3>
+            <span class="badge" data-i18n="proj.3b">App Store</span>
+          </div>
+          <p data-i18n="proj.3d">App para iPhone y Apple Watch que baja tu frecuencia cardíaca mientras duermes. El reloj lee tu pulso, vibra un poco por debajo y el corazón tiende a seguirlo. Escribí todo: la app de iPhone, la del Watch, los widgets, las complicaciones y los scripts que publican cada versión. Está en la App Store en siete idiomas.</p>
+        </div>
+        <div class="proj-side">
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">watchOS</span><span class="tag">HealthKit</span></div>
+          <a class="plink" href="https://apps.apple.com/app/id6805001777" target="_blank" rel="noopener"><i class="fab fa-app-store-ios"></i><span data-i18n="proj.3l">Ver en la App Store</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ══ CONTACTO ══ -->
 <section id="contacto">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="shead">
-      <span class="snum">06</span>
       <h2 data-i18n="ct.h2">Hablemos</h2>
-      <span class="srule"></span>
     </div>
-    <p class="prose" data-i18n="ct.p">Abierto a posiciones de tarificación, riesgo y perfil cuantitativo. Escríbeme por donde te resulte más cómodo.</p>
+    <p class="prose" data-i18n="ct.p">Si quieres ponerte en contacto conmigo, escríbeme por donde te resulte más cómodo.</p>
     <div class="contact-grid">
       <a class="cbtn" href="https://www.linkedin.com/in/javier-torres-rubio" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
       <a class="cbtn" href="mailto:javiertorresrubio9@gmail.com"><i class="fas fa-envelope"></i><span data-i18n="ct.mail">Correo</span></a>
@@ -550,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.81rem;color:va
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Javier Torres Rubio</span>
+    <span>© 2027 Javier Torres Rubio</span>
     <span data-i18n="foot.made">Diseñada y escrita por mí</span>
   </div>
 </footer>
@@ -561,27 +465,30 @@ const EN = {
   "nav.about":"About","nav.path":"Background","nav.projects":"Projects","nav.sim":"Simulator",
   "nav.awards":"Awards","nav.contact":"Contact",
 
-  "hero.role":"Actuary at AXA",
-  "hero.sub":"Non-life pricing in the Actuarial Digital Business and Motor Pricing team at AXA. Before that, Securities Services at BNP Paribas CIB.",
+  "hero.role":"Junior Pricing Developer at Munich Re Specialty",
+  "hero.sub":"Actuary trained at UC3M and member of the Instituto de Actuarios de España. Before that I was in Digital &amp; Actuarial Pricing at AXA and in Securities Services at BNP Paribas CIB.",
+  "hero.again":"Simulated markets that never happened. Generate new ones",
+  "fig.0n":"1st","fig.0":"Santalucía Thesis Awards",
   "fig.1n":"8.71",
-  "fig.1":"MSc, UC3M","fig.2":"Conversion, AXA","fig.3":"Top-marks distinctions",
+  "fig.1":"MSc, UC3M","fig.3":"Top-marks distinctions",
   "hero.cta1":"See projects",
 
   "about.h2":"About",
-  "about.p1":"I work in the Actuarial Digital Business and Motor Pricing team at AXA. I build in Python the explanatory variables that feed our regression models for motor and motorcycle pricing, and I write the API integrations between Akur8 and Databricks, so that models and databases move between the two platforms without anyone exporting files by hand.",
-  "about.p2":"I found an error in one of our pricing models. Correcting it raised the conversion rate by 20% across a large volume of premiums.",
-  "about.p3":"MSc in Actuarial and Financial Sciences from Universidad Carlos III de Madrid, 8.71 out of 10, with honours for my thesis. Before the master's I spent six months at BNP Paribas CIB in Securities Services, executing equity orders across Southern European markets and reconciling client portfolios at the end of each day.",
-  "about.p4":"Outside work I run. Three half marathons so far and I am training for my first full one. That is where BeatSleep came from, an iPhone and Apple Watch app that is now on the App Store.",
+  "about.p1":"I work as a Junior Pricing Developer at Munich Re Specialty Global Markets.",
+  "about.p2":"Before this I spent nine months in AXA's Digital &amp; Actuarial Pricing team. I built in Python the explanatory variables that feed the pricing models and wrote the API integrations between Akur8 and Databricks, so that models and databases move between the two platforms without anyone exporting files by hand. I also found an error in one of the models: correcting it raised the conversion rate by 20% across a large volume of premiums.",
+  "about.p3":"MSc in Actuarial and Financial Sciences from Universidad Carlos III de Madrid, 8.71 out of 10, with honours for my thesis, which also won First Prize at the Santalucía Master's Thesis Awards 2025–2026. Before the master's I spent six months at BNP Paribas CIB in Securities Services, executing equity orders across Southern European markets and reconciling client portfolios at the end of each day.",
+  "about.p4":"Outside work I enjoy running. I have run three half marathons and I am training for my first full one. That is where BeatSleep came from, an iPhone and Apple Watch app that aims to improve people's sleep and is now on the App Store.",
   "about.c1t":"Non-life pricing",
-  "about.c1d":"Regression models for motor and motorcycle, variable construction and automation of the process in Python.",
+  "about.c1d":"Regression models, variable construction and automation of the process in Python.",
   "about.c2t":"Quantitative risk",
   "about.c2d":"VaR and TVaR at 99.5% in a partial internal model, following the Solvency II approach to regulatory capital.",
   "about.c3t":"Machine learning",
   "about.c3d":"Synthetic scenarios with TimeGAN and reinforcement learning applied to portfolio management.",
 
   "path.h2":"Background",
-  "path.d1":"Apr 2026 — Present",
-  "path.t1":"Motor Pricing &amp; Actuarial Digital Business",
+  "path.d0":"Jan 2027 — Present",
+  "path.d1":"Apr 2026 — Dec 2026",
+  "path.t1":"Digital &amp; Actuarial Pricing",
   "path.p1":"Explanatory variables for the motor and motorcycle pricing models, API integrations between Akur8 and Databricks, and replacing manual Excel workflows with Python scripts that consolidate and validate high-volume pricing files.",
   "path.d2":"Sep 2024 — Jun 2026",
   "path.t2":"MSc in Actuarial and Financial Sciences",
@@ -593,15 +500,15 @@ const EN = {
   "path.t4":"BSc in Financial and Actuarial Economics",
   "path.p4":"8.3 out of 10. Class representative and six top-marks distinctions.",
 
-  "proj.h2":"Projects",
+  "proj.h2":"Projects","own.h2":"Personal project",
   "proj.1t":"Synthetic scenarios for the IBEX 35","proj.1b":"Master's thesis",
-  "proj.1d":"I generated market paths that never happened with a TimeGAN and trained a PPO agent inside them to manage a portfolio. The point was to train it on markets that did not exist and see whether the methodology added value. Graded with honours.",
+  "proj.1d":"I generated market paths that never happened with a TimeGAN and trained a PPO agent inside them to manage a portfolio. The point was to train it on markets that did not exist and see whether the methodology added value. Graded with honours and awarded First Prize at the Santalucía Master's Thesis Awards 2025–2026.",
   "proj.2t":"Partial internal model","proj.2b":"Solvency II",
   "proj.2d":"An actuarial model over a book of policyholders computing the Best Estimate, the economic capital and the VaR and TVaR at 99.5% for each risk and for the aggregate.",
+  "tag.stress":"Stress testing",
   "proj.3t":"BeatSleep","proj.3b":"App Store",
   "proj.3d":"An iPhone and Apple Watch app that lowers your heart rate while you sleep. The Watch reads your pulse, vibrates a little below it, and your heart tends to follow. I wrote all of it: the iPhone app, the Watch app, the widgets, the complications and the scripts that publish each release. It is on the App Store in seven languages.",
   "proj.3l":"View on the App Store",
-  "tag.stress":"Stress testing",
 
   "sim.h2":"Value at Risk and Expected Shortfall",
   "sim.intro":"Move the parameters and watch the tail of the distribution shift. It is the same parametric calculation that sits behind regulatory capital, reduced to its simplest form.",
@@ -611,13 +518,14 @@ const EN = {
   "sim.shockK":"3σ shock","sim.shockD":"Adverse move of three standard deviations",
   "sim.note":"Assumption: zero-mean normal returns, volatility scaled by the square root of time over 252 trading days. A real model would use heavier tails, but the intuition about the tail is the same.",
 
-  "aw.h2":"Awards","aw.sub":"Seven top-marks distinctions",
+  "aw.h2":"Awards","aw.sub":"Prize and top-marks distinctions",
+  "aw.0":"First Prize, Master's Thesis Awards",
   "aw.1":"Master's thesis","aw.2":"Insurance Entities Accounting","aw.3":"External Internships",
   "aw.4":"Commercial Management","aw.5":"Corporate Finance","aw.6":"Introduction to Statistics","aw.7":"Introduction to Law",
-  "cert.h2":"Licences and certifications",
+  "cert.h2":"Licences and certifications","cert.0":"Member, Instituto de Actuarios de España",
 
   "ct.h2":"Let's talk",
-  "ct.p":"Open to pricing, risk and quantitative roles. Reach me wherever is easiest for you.",
+  "ct.p":"If you want to get in touch, write to me wherever is easiest for you.",
   "ct.mail":"Email","ct.tel":"Phone",
   "foot.made":"Designed and written by me"
 };
@@ -765,15 +673,15 @@ function draw(sd, VaR, TVaR){
     ctx.strokeStyle = dashed ? ink3 : ink; ctx.lineWidth = 1.2; ctx.stroke();
     ctx.restore();
     ctx.fillStyle = dashed ? ink3 : ink;
-    ctx.font = '600 11px Inter,system-ui,sans-serif';
+    ctx.font = '700 14px "Schibsted Grotesk",system-ui,sans-serif';
     ctx.textAlign = x < 58 ? 'left' : 'center';
     ctx.fillText(label, x, ty);
   };
   mark(TVaR,'TVaR',true,pad);
-  mark(VaR,'VaR',false,pad+17);
+  mark(VaR,'VaR',false,pad+22);
 
   ctx.fillStyle = ink3;
-  ctx.font = '11px Inter,system-ui,sans-serif';
+  ctx.font = '13px "Schibsted Grotesk",system-ui,sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(lang === 'en' ? 'loss' : 'pérdida', W*0.15, base+19);
   ctx.fillText(lang === 'en' ? 'gain' : 'ganancia', W*0.85, base+19);
@@ -782,6 +690,102 @@ function draw(sd, VaR, TVaR){
 ['inv','vol','hor','conf'].forEach(id => el(id).addEventListener('input', render));
 addEventListener('resize', render);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+/* ═══════════ simulated paths ═══════════ */
+const fans = [['paths',130,'rgba(190,210,220,.2)'],['thesis',80,'rgba(160,188,202,.3)']].map(([id,n,col]) => ({c:el(id),n,col,data:[]}));
+const gauss = () => Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+function simulate(f){
+  f.data = Array.from({length:f.n}, () => { let v = 0; return [0, ...Array.from({length:110}, () => v += gauss()/Math.sqrt(110))]; });
+  /* highlight the path that ends closest to one deviation up */
+  f.data.sort((a,b) => Math.abs(b[110]-1.1) - Math.abs(a[110]-1.1));
+}
+function drawFan(f, t = 1){
+  const d = Math.min(2, devicePixelRatio || 1), W = f.c.clientWidth, H = f.c.clientHeight, g = f.c.getContext('2d');
+  f.c.width = W*d; f.c.height = H*d; g.scale(d,d); g.lineJoin = 'round';
+  const last = Math.max(1, Math.round(110*t)), X = i => i/110*(W-34), Y = v => H*.47 - v*H*.155;
+  f.data.forEach((p,k) => {
+    const top = k === f.n-1;
+    g.beginPath(); for (let i=0;i<=last;i++) g.lineTo(X(i), Y(p[i]));
+    g.strokeStyle = top ? '#dcc9a0' : f.col; g.lineWidth = top ? 3.5 : 1.2; g.stroke();
+    if (top){ g.beginPath(); g.arc(X(last), Y(p[last]), 7, 0, 7); g.fillStyle = '#dcc9a0'; g.fill(); }
+  });
+}
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp = v => Math.max(0, Math.min(1, v));
+fans.forEach(f => { simulate(f); drawFan(f); });
+let run = 0;
+function play(ms){
+  if (still || document.hidden) return drawFan(fans[0]);
+  const id = ++run, t0 = performance.now();
+  requestAnimationFrame(function step(now){
+    if (id !== run) return;
+    const t = clamp((now-t0)/ms); drawFan(fans[0], 1-(1-t)**3);
+    if (t < 1) requestAnimationFrame(step);
+  });
+}
+el('again').addEventListener('click', () => { simulate(fans[0]); play(1300); });
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastW) return;
+  lastW = innerWidth; run++; drawFan(fans[0]); drawFan(fans[1], fans[1].t ?? 1);
+});
+
+if (!still && 'IntersectionObserver' in window){
+  const $$ = q => [...document.querySelectorAll(q)];
+  /* blocks rise as they arrive, siblings one after another */
+  const items = $$('.fig,.shead,#sobre .prose p,.pillar,.tl-item,.proj,#riesgo .prose,.ctrl,.metric,#dist,.two-col h3,.row,#contacto .prose,.cbtn');
+  items.forEach(e => {
+    e.classList.add('r');
+    e.style.setProperty('--d', Math.min([...e.parentNode.children].indexOf(e), 5)*.07 + 's');
+  });
+  document.documentElement.classList.add('anim');
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = e.target; seen.unobserve(n); n.classList.add('in');
+    if (n.classList.contains('fig')) count(n.querySelector('.n'));
+    setTimeout(() => n.classList.remove('r','in'), 1400);
+  }), { rootMargin:'0px 0px -8% 0px' });
+  items.forEach(e => seen.observe(e));
+
+  function count(n){
+    const m = n.textContent.match(/^([0-9]+)(?:([.,])([0-9]+))?$/);
+    if (!m) return;
+    const end = +(m[1]+'.'+(m[3]||0)), dec = (m[3]||'').length, t0 = performance.now(), l0 = lang;
+    requestAnimationFrame(function step(now){
+      if (lang !== l0) return;
+      const t = clamp((now-t0)/1200);
+      n.textContent = (end*(1-(1-t)**3)).toFixed(dec).replace('.', m[2]||'.');
+      if (t < 1) requestAnimationFrame(step);
+    });
+  }
+
+  /* drawings that follow the scroll */
+  const tl = document.querySelector('.tl'), dots = $$('.tl-item'), hero = el('inicio'), thesis = el('thesis');
+  const bar = document.querySelector('header');
+  const bell = document.querySelector('.bell').closest('.art'), beat = document.querySelector('.beat').closest('.art');
+  const pulse = new IntersectionObserver(([e]) => beat.classList.toggle('live', e.isIntersecting));
+  pulse.observe(beat);
+  const at = (n, from, len) => clamp((innerHeight*from - n.getBoundingClientRect().top) / (innerHeight*len));
+  let queued = false;
+  function follow(){
+    queued = false;
+    const y = scrollY, H = innerHeight;
+    bar.style.setProperty('--s', clamp(y/(document.documentElement.scrollHeight-H)));
+    if (y < hero.offsetHeight) fans[0].c.style.transform = `translateY(${y*.14}px)`;
+    const b = tl.getBoundingClientRect();
+    tl.style.setProperty('--p', clamp((H*.68-b.top)/b.height));
+    dots.forEach(d => d.classList.toggle('lit', d.getBoundingClientRect().top + 40 < H*.68));
+    const t = Math.max(.02, at(thesis,.88,.6));
+    if (t !== fans[1].t){ fans[1].t = t; drawFan(fans[1], t); }
+    const q = at(bell,.88,.5);
+    bell.style.setProperty('--p', q); bell.classList.toggle('done', q > .92);
+    beat.style.setProperty('--p', at(beat,.85,.5));
+  }
+  const ask = () => { if (!queued){ queued = true; requestAnimationFrame(follow); } };
+  addEventListener('scroll', ask, { passive:true });
+  addEventListener('resize', ask);
+  follow(); play(1900);
+}
 
 /* boot */
 applyLang(lang);
